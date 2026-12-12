@@ -1,0 +1,65 @@
+{
+  "title": "Enter the Index",
+  "composition": "Original synthesis; no source recordings or borrowed melodies",
+  "tempoBpm": 84,
+  "bars": 56,
+  "durationSeconds": 160.0,
+  "sampleRate": 44100,
+  "channels": 2,
+  "seed": 20261210,
+  "pcmPeak": 0.7800000309944153,
+  "pcmRms": 0.15637898445129395,
+  "pcmLoopSampleDelta": [
+    0.002086244523525238,
+    0.00179193913936615
+  ],
+  "sections": [
+    {
+      "name": "intro",
+      "startSeconds": 0.0,
+      "endSeconds": 11.428571428571429,
+      "rms": 0.09274137020111084
+    },
+    {
+      "name": "motif",
+      "startSeconds": 11.428571428571429,
+      "endSeconds": 34.285714285714285,
+      "rms": 0.1379784792661667
+    },
+    {
+      "name": "development",
+      "startSeconds": 34.285714285714285,
+      "endSeconds": 80.0,
+      "rms": 0.17106901109218597
+    },
+    {
+      "name": "expanded_theme",
+      "startSeconds": 80.0,
+      "endSeconds": 125.71428571428572,
+      "rms": 0.18705163896083832
+    },
+    {
+      "name": "release",
+      "startSeconds": 125.71428571428572,
+      "endSeconds": 148.57142857142858,
+      "rms": 0.12623733282089233
+    },
+    {
+      "name": "return",
+      "startSeconds": 148.57142857142858,
+      "endSeconds": 160.0,
+      "rms": 0.08246773481369019
+    }
+  ],
+  "files": {
+    "ogg": {
+      "bytes": 1321619,
+      "sha256": "8e0369675a0e4694bfa1f89335252a085996e58df218fe2b1e81cc3ff3655a5f"
+    },
+    "mp3": {
+      "bytes": 2560991,
+      "sha256": "888703eca77e6b2346b48266fdfce225c9377247ba4e2d2bcff57069a2a7dc5b"
+    }
+  },
+  "audition": "Not evaluated by browser listening; measurements are objective only."
+}

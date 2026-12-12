@@ -1,0 +1,62 @@
+{
+  "environment": "isolated SQLite, localhost HTTP, Node v24.24.0",
+  "startupMs": 4804,
+  "measurements": [
+    {
+      "route": "/",
+      "status": 200,
+      "decodedBytes": 4461,
+      "medianMs": 2.62,
+      "maxMs": 10.75
+    },
+    {
+      "route": "/games.html",
+      "status": 200,
+      "decodedBytes": 3434,
+      "medianMs": 1.79,
+      "maxMs": 2
+    },
+    {
+      "route": "/ai.html",
+      "status": 200,
+      "decodedBytes": 4029,
+      "medianMs": 1.72,
+      "maxMs": 1.96
+    },
+    {
+      "route": "/game.html?slug=minecraft",
+      "status": 200,
+      "decodedBytes": 4913,
+      "medianMs": 1.43,
+      "maxMs": 2.26
+    },
+    {
+      "route": "/api/discovery/home?limit=8",
+      "status": 200,
+      "decodedBytes": 4925,
+      "medianMs": 3.03,
+      "maxMs": 11.17
+    },
+    {
+      "route": "/api/discovery/games?page=1&limit=24",
+      "status": 200,
+      "decodedBytes": 22997,
+      "medianMs": 3.56,
+      "maxMs": 3.8
+    },
+    {
+      "route": "/api/music/home",
+      "status": 200,
+      "decodedBytes": 346,
+      "medianMs": 0.99,
+      "maxMs": 4.47
+    }
+  ],
+  "audioRangeRequest": "206 / 4096 bytes",
+  "remasterLayerBytes": {
+    "before": 73758,
+    "after": 45539,
+    "saved": 28219
+  },
+  "limits": "Not a browser LCP/CLS/FPS benchmark, not production/network speed, and not an audio audition."
+}

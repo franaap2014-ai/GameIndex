@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import dns from 'node:dns/promises';
@@ -24,7 +24,7 @@ const cookies={},users={};
 try{
  for(const role of ['FREE','PRO','TESTER','DEV','CREATOR']){const res={cookie(name,value){cookies[role]=name+'='+value;}};const u=register({headers:{}},res,{email:role.toLowerCase()+'@example.test',password:'delivery-test-password',username:'delivery_'+role.toLowerCase(),displayName:role}).user;users[role]=u.id;if(['DEV','CREATOR'].includes(role))setAdminConnection({userId:u.id,role,actorUserId:u.id,status:'ACTIVE'});if(role==='PRO')db.prepare("UPDATE users SET account_tier='PRO' WHERE id=?").run(u.id);if(role==='TESTER')db.prepare("INSERT INTO staff_role_assignments(user_id,role,suspended,assigned_by,reason,created_at,updated_at) VALUES(?,'TESTER',0,?,'test',datetime('now'),datetime('now'))").run(u.id,u.id);}
  await test('DEV gains panel/edit tools without privileged administration or publication',()=>{const d=accessSnapshotForUser(users.DEV).capabilities;for(const c of ['admin_panel','animation_edit','universe_build','image_management','music_management'])assert.ok(d.includes(c));for(const c of ['creator_control','manage_staff_roles','database_explorer','animation_publish','content_publish'])assert.ok(!d.includes(c));for(const role of ['FREE','PRO','TESTER'])assert.ok(!accessSnapshotForUser(users[role]).capabilities.includes('admin_panel'));assert.ok(accessSnapshotForUser(users.CREATOR).capabilities.includes('creator_control'));});
- await test('missing original master is never advertised as a real track',()=>{process.env.GAMEINDEX_ORIGINAL_HOME_MUSIC='1';assert.equal(originalHomeTrack(),null);delete process.env.GAMEINDEX_ORIGINAL_HOME_MUSIC;});
+ await test('original music resolves a packaged master and respects explicit disable',()=>{process.env.GAMEINDEX_ORIGINAL_HOME_MUSIC='1';const track=originalHomeTrack();assert.ok(track?.audioUrl);assert.ok(existsSync(new URL('../public'+track.audioUrl,import.meta.url)));process.env.GAMEINDEX_ORIGINAL_HOME_MUSIC='0';assert.equal(originalHomeTrack(),null);delete process.env.GAMEINDEX_ORIGINAL_HOME_MUSIC;});
  dns.lookup=async()=>[{address:'93.184.216.34',family:4}];
  let activeGame,extra='';
  globalThis.fetch=async url=>{

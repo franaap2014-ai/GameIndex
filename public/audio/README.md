@@ -1,8 +1,12 @@
 # Enter the Index
 
-Slot para a música original: `public/audio/enter-the-index.mp3`.
-Nenhum áudio original foi criado ou incluído nesta release.
+Original GameIndex Rebirth composition, 160 seconds at 84 BPM. The included Ogg and MP3 files are rendered locally from mathematical synthesis with no recordings or samples.
 
-Coloque aqui o master final autorizado, instrumental, com duração sugerida de 2:30–3:00 e transição de loop. Ative `GAMEINDEX_ORIGINAL_HOME_MUSIC=1` no ambiente e reinicie. O backend só anuncia o arquivo se ele realmente existir; caso contrário mantém a faixa configurada no Music Manager. Sem nenhuma faixa configurada, mostra estado indisponível, sem requisição a arquivo inexistente.
+- `enter-the-index.ogg`: preferred local track, about 1.32 MB.
+- `enter-the-index.mp3`: compatibility format, about 2.56 MB.
+- `rebirth-track.json`: measured structure, section levels, sizes, and hashes.
+- Reproduce with `python3 scripts/compose-rebirth.py` (Python 3, NumPy, FFmpeg).
 
-O player usa áudio HTML nativo para esse slot, preserva volume/mute/posição e tenta autoplay. Se o arquivo falhar durante reprodução, tenta a faixa YouTube configurada, quando houver. Configure/valide a faixa original antes da apresentação. Não imitar composições existentes.
+The existing GameIndexMusic player owns playback. The local home score is enabled by default when present; `GAMEINDEX_ORIGINAL_HOME_MUSIC=0` retains the configured home track. Saved volume, mute, pause intent, and game-specific music are preserved. The old independent synthesizer is now a delegation-only compatibility facade.
+
+Objective decoding/loop-boundary tests pass. Browser listening and subjective approval remain pending. See `docs/remastered/MUSIC.md` for exact measurements, controls, limitations, and reproduction options.

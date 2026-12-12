@@ -1,13 +1,9 @@
+import {providerJson,providerTimeout,validProviderUrl,providerError} from './provider-http.mjs';
 const DEFAULT_URL="http://127.0.0.1:11434";
 const DEFAULT_MODEL="gemma3:4b";
 
 function cleanBase(value){return String(value||DEFAULT_URL).replace(/\/+$/,"");}
-function timeoutFor(kind="STANDARD"){
-  const defaults={FAST:12000,STANDARD:45000,DEEP:120000,VISION:60000};
-  const key=String(kind||"STANDARD").toUpperCase();
-  const configured=Number(process.env[`DEXTER_TIMEOUT_${key}_MS`]||0);
-  return Math.max(3000,Math.min(180000,configured||defaults[key]||defaults.STANDARD));
-}
+const timeoutFor=providerTimeout;
 function parseModelJson(text=""){
   const raw=String(text||"").trim();
   if(!raw)return null;
@@ -31,21 +27,9 @@ export function ollamaConfig(){
   };
 }
 
-async function jsonFetch(url,{method="GET",body=null,timeoutMs=10000,signal=null}={}){
-  const controller=new AbortController();
-  const onAbort=()=>controller.abort(signal?.reason);
-  signal?.addEventListener?.("abort",onAbort,{once:true});
-  const timer=setTimeout(()=>controller.abort(new Error("OLLAMA_TIMEOUT")),timeoutMs);
-  try{
-    const response=await fetch(url,{method,headers:body?{"content-type":"application/json"}:undefined,body:body?JSON.stringify(body):undefined,signal:controller.signal});
-    const text=await response.text();
-    let data=null;try{data=text?JSON.parse(text):{};}catch{data={raw:text};}
-    if(!response.ok)throw Object.assign(new Error(data?.error||`OLLAMA_HTTP_${response.status}`),{code:`OLLAMA_HTTP_${response.status}`,status:response.status});
-    return data;
-  }catch(error){
-    if(error?.name==="AbortError")throw Object.assign(new Error("OLLAMA_TIMEOUT"),{code:"OLLAMA_TIMEOUT"});
-    throw error;
-  }finally{clearTimeout(timer);signal?.removeEventListener?.("abort",onAbort);}
+async function jsonFetch(url,{body=null,timeoutMs=10000,signal=null}={}){
+ if(!validProviderUrl(url,{local:true}))throw providerError('OLLAMA_INVALID_PROVIDER_URL');
+ return providerJson(url,{body,timeoutMs,signal,prefix:'OLLAMA'});
 }
 
 export async function ollamaHealth({signal=null}={}){
@@ -72,6 +56,6 @@ export async function ollamaStructured({system="",prompt="",images=[],schemaHint
   const data=await jsonFetch(`${cfg.url}/api/chat`,{method:"POST",body,timeoutMs:timeoutFor(images.length?"VISION":timeoutClass),signal});
   const content=String(data?.message?.content||"");
   const parsed=parseModelJson(content);
-  if(!parsed)throw Object.assign(new Error("DEXTER_INVALID_JSON"),{code:"DEXTER_INVALID_JSON",raw:content.slice(0,500)});
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw providerError("DEXTER_INVALID_JSON");
   return {data:parsed,model:data?.model||cfg.model,durationMs:Date.now()-started,evalCount:Number(data?.eval_count||0),promptEvalCount:Number(data?.prompt_eval_count||0)};
 }

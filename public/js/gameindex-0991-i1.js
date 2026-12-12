@@ -67,7 +67,7 @@
   function upgradeCompass(){
     const main=document.querySelector('main');if(!main)return;
     let bar=document.getElementById('giContextCompass');
-    if(!bar){bar=document.createElement('nav');bar.id='giContextCompass';bar.className='gi-context-compass';bar.setAttribute('aria-label','Ações desta página');main.before(bar);}
+    if(!bar){bar=document.createElement('nav');bar.id='giContextCompass';bar.className='gi-context-compass';bar.setAttribute('aria-label','Ações desta página');main.prepend(bar);}
     const ctx=context(),caps=new Set(window.GV?.access?.capabilities||[]),p=location.pathname;
     let actions=ctx.actions.map(([href,label])=>({href,label}));
     if(p.includes('universe-builder'))actions=[{id:'foundationPreview',label:'Prévia',cap:'universe_build'},{id:'saveBlueprint',label:'Salvar',cap:'universe_build'},{id:'enhanceI6',label:'Aprimorar',cap:'universe_build'}];

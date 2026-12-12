@@ -5,7 +5,7 @@
   const theme=allowed.has(raw)?raw:"free-dark";
   const tier=String(window.GIStorage.local.getItem("gv_tier")||"FREE").toUpperCase();
   const root=document.documentElement;
-  root.dataset.theme=theme;
+  root.dataset.theme=theme;root.dataset.remaster="13";root.dataset.remasterIdentity="rebirth";
   root.dataset.tier=tier;
   if((tier==="DEV"||tier==="CREATOR")&&theme==="free-light")root.dataset.devLight="1";else delete root.dataset.devLight;
 })();

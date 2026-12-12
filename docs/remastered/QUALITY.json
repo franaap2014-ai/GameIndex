@@ -1,0 +1,514 @@
+{
+  "deliveryDate": "2026-12-12",
+  "statuses": [
+    "NÃO INICIADO",
+    "EM DESENVOLVIMENTO",
+    "IMPLEMENTADO",
+    "TESTADO",
+    "APROVADO",
+    "BLOQUEADO"
+  ],
+  "productionApproved": false,
+  "pillars": [
+    {
+      "number": 1,
+      "name": "Menus e ferramentas",
+      "status": "EM DESENVOLVIMENTO",
+      "evidence": "Rail, comando, drawer e configurações reconstruídos; layouts de ferramentas adaptados.",
+      "remaining": "Alguns painéis especializados conservam sua estrutura funcional; revisar reconstrução profunda e todos os fluxos.",
+      "source": "public/js/remastered-13.js; public/css/remastered-13.css; tests/rebirth-ui.mjs"
+    },
+    {
+      "number": 2,
+      "name": "Menos cutscenes",
+      "status": "IMPLEMENTADO",
+      "evidence": "Entrada de jogo e apresentação do lobby são explícitas; movimento reduzido e Escape.",
+      "remaining": "Validar transições e fila de boas-vindas no navegador.",
+      "source": "public/js/game.js; public/js/remastered-13.js"
+    },
+    {
+      "number": 3,
+      "name": "Cabeçalho único",
+      "status": "IMPLEMENTADO",
+      "evidence": "Busca antiga desabilitada em Rebirth; 72px desktop / 64px mobile; foco e drawer testados.",
+      "remaining": "Homologar as oito larguras em renderização real.",
+      "source": "tests/rebirth-ui.mjs; public/js/mobile-i2.js"
+    },
+    {
+      "number": 4,
+      "name": "Música original",
+      "status": "IMPLEMENTADO",
+      "evidence": "Enter the Index: 160s, Ogg/MP3, um player, 14 testes e medições de áudio.",
+      "remaining": "Audição subjetiva, loop e autoplay em dispositivos reais.",
+      "source": "docs/remastered/MUSIC.md; tests/rebirth-music.mjs"
+    },
+    {
+      "number": 5,
+      "name": "Identidade própria",
+      "status": "IMPLEMENTADO",
+      "evidence": "Atlas com cores por FREE, PRO, TESTER, DEV RGB e CREATOR; claro/escuro.",
+      "remaining": "Aprovação artística e contraste visual em telas reais.",
+      "source": "public/css/remastered-13.css; tests/rebirth-ui.mjs"
+    },
+    {
+      "number": 6,
+      "name": "Imagens e enquadramento",
+      "status": "IMPLEMENTADO",
+      "evidence": "Papéis de capa/banner diferenciados; crop/fit manual preservado; lazy loading e fallback.",
+      "remaining": "Homologar edição e persistência visual com acervo real.",
+      "source": "public/js/shell-0986.js; tests/rebirth-ui.mjs; tests/quality-0992-i3.mjs"
+    },
+    {
+      "number": 7,
+      "name": "Cutscenes especiais",
+      "status": "EM DESENVOLVIMENTO",
+      "evidence": "Intro explícita; cabo muda da cor anterior para a nova; interrupção e movimento reduzido.",
+      "remaining": "Revisão artística dos templates especiais existentes e teste visual de timing.",
+      "source": "public/js/shell-0986.js; public/js/remastered-13.js"
+    },
+    {
+      "number": 8,
+      "name": "Dexter funcional",
+      "status": "IMPLEMENTADO",
+      "evidence": "20 testes: catálogo, fontes, aliases, contexto isolado, fila, cancelamento e modos reais.",
+      "remaining": "Provider generativo real não configurado; histórico da UI só da página atual.",
+      "source": "docs/remastered/DEXTER.md; tests/rebirth-dexter.mjs"
+    },
+    {
+      "number": 9,
+      "name": "Páginas de jogos",
+      "status": "IMPLEMENTADO",
+      "evidence": "Dossiê com hero, capa, fatos e tabs preservadas; entrada por ação; conteúdo manual mantido.",
+      "remaining": "Aceite visual das páginas/ecossistemas e conteúdos longos.",
+      "source": "public/css/remastered-13.css; public/js/game.js; tests/delivery-0992-regression.mjs"
+    },
+    {
+      "number": 10,
+      "name": "Personalização",
+      "status": "IMPLEMENTADO",
+      "evidence": "Temas, escala, densidade, música e acessibilidade; gravações serializadas e permissões do servidor.",
+      "remaining": "Testar recarga/login e traduções de todos os fluxos em dispositivos reais.",
+      "source": "public/js/settings.js; tests/rebirth-ui.mjs; tests/quality-0992-i3.mjs"
+    },
+    {
+      "number": 11,
+      "name": "Desempenho",
+      "status": "TESTADO",
+      "evidence": "Camadas concorrentes retiradas da carga; medições HTTP e bytes locais; cancelamento e cache preservados.",
+      "remaining": "LCP, CLS, FPS e uso de recursos em produção não medidos.",
+      "source": "docs/remastered/PERFORMANCE.json; scripts/measure-rebirth.mjs"
+    },
+    {
+      "number": 12,
+      "name": "Lobby novo",
+      "status": "IMPLEMENTADO",
+      "evidence": "Composição editorial nova, catálogo e favoritos reais, erro/empty states sem números fictícios.",
+      "remaining": "Homologação visual e personalização com contas de teste.",
+      "source": "public/index.html; public/js/app.js; tests/rebirth-ui.mjs"
+    },
+    {
+      "number": 13,
+      "name": "Qualidade completa",
+      "status": "BLOQUEADO",
+      "evidence": "43 testes focados; 8 gates finais passaram; 19 falhas históricas reproduzidas na base.",
+      "remaining": "Navegador não alcançou o servidor local; aceite visual, audição e modelo real pendentes.",
+      "source": "docs/remastered/TEST_REPORT.md; docs/remastered/TEST_RESULTS.json"
+    }
+  ],
+  "criteria": [
+    {
+      "pillar": 1,
+      "requirement": "Navegação por rail, drawer e comando",
+      "status": "TESTADO",
+      "evidence": "UI JSDOM: boot único, links autorizados, Escape e restauração de foco.",
+      "limit": "Sem inspeção visual real.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 1,
+      "requirement": "Reconstrução profunda de todos os managers",
+      "status": "EM DESENVOLVIMENTO",
+      "evidence": "Tema e organização adaptados mantendo IDs e handlers.",
+      "limit": "Nem todos os fluxos especializados foram reconstruídos.",
+      "source": "public/css/remastered-13.css"
+    },
+    {
+      "pillar": 2,
+      "requirement": "Entrada explícita e movimento reduzido",
+      "status": "TESTADO",
+      "evidence": "Sem apresentação automática; jogo usa botão ou parâmetro cinematic=1.",
+      "limit": "Fila completa de overlays não exercitada em browser.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 3,
+      "requirement": "Integração com o módulo mobile anterior",
+      "status": "TESTADO",
+      "evidence": "Apenas um botão de busca; nenhum bottom nav duplicado; scroll de tabelas mantido.",
+      "limit": "JSDOM não mede layout.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 3,
+      "requirement": "1920/1440/1366/1280/1024/768/390/320px",
+      "status": "BLOQUEADO",
+      "evidence": "Regras CSS presentes; cabeçalho e offsets reconciliados.",
+      "limit": "Sem screenshots ou medição de overflow em renderização.",
+      "source": "docs/remastered/VISUAL_REVIEW.md"
+    },
+    {
+      "pillar": 4,
+      "requirement": "Arquivo musical e desenvolvimento do arranjo",
+      "status": "TESTADO",
+      "evidence": "160s, 56 compassos, 84 BPM; duração, pico, RMS e seam medidos.",
+      "limit": "Qualidade artística ainda não aprovada por audição.",
+      "source": "docs/remastered/MUSIC.md"
+    },
+    {
+      "pillar": 4,
+      "requirement": "Player único e precedência de trilhas",
+      "status": "TESTADO",
+      "evidence": "Adapters substituídos sem overlap; faixa de jogo tem precedência; fallback limitado.",
+      "limit": "Adapters simulados nos testes.",
+      "source": "tests/rebirth-music.mjs"
+    },
+    {
+      "pillar": 4,
+      "requirement": "Pausa, volume, mute e autoplay",
+      "status": "TESTADO",
+      "evidence": "Preferências e intenção preservadas entre páginas simuladas; recovery por gesto.",
+      "limit": "Política real de navegador e codecs exige teste manual.",
+      "source": "tests/rebirth-music.mjs"
+    },
+    {
+      "pillar": 5,
+      "requirement": "Classificações e DEV RGB",
+      "status": "TESTADO",
+      "evidence": "FREE branco, PRO verde, TESTER azul, DEV vermelho/variantes e CREATOR dourado.",
+      "limit": "Tema visual não concede acesso.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 5,
+      "requirement": "Identidade e contraste artístico",
+      "status": "IMPLEMENTADO",
+      "evidence": "Atlas e protótipos em Canva/MagicPath.",
+      "limit": "Conceitos não são capturas reais nem aprovação de contraste.",
+      "source": "docs/remastered/VISUAL_REVIEW.md"
+    },
+    {
+      "pillar": 6,
+      "requirement": "Enquadramento manual e escape de imagens",
+      "status": "TESTADO",
+      "evidence": "fit preservado, alt escapado e imagem marcada como enquadrada.",
+      "limit": "Crop de todo acervo precisa de revisão visual.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 6,
+      "requirement": "Persistência e rastreio de mídia",
+      "status": "TESTADO",
+      "evidence": "Cobertura de contratos existentes em I3, recuperação e auditoria.",
+      "limit": "Não houve escrita de mídia em produção.",
+      "source": "tests/quality-0992-i3.mjs; TEST_RESULTS.json"
+    },
+    {
+      "pillar": 7,
+      "requirement": "Cabo na cor anterior e nova",
+      "status": "IMPLEMENTADO",
+      "evidence": "Bordas do cabo, plug e energia recebem cores diferentes por fase.",
+      "limit": "Timing e geometria precisam de renderização real.",
+      "source": "public/css/remastered-13.css"
+    },
+    {
+      "pillar": 7,
+      "requirement": "Introdução escapável e acessível",
+      "status": "TESTADO",
+      "evidence": "Escape, inert e foco restaurados; reduzido desliga efeito.",
+      "limit": "Tratamento visual de todos os templates especiais ainda parcial.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 8,
+      "requirement": "Resolução de jogos e recomendações",
+      "status": "TESTADO",
+      "evidence": "Aliases, filtros de gênero/plataforma, exclusões e resultado vazio.",
+      "limit": "Parser determinístico; preço/hardware/duração não garantidos.",
+      "source": "tests/rebirth-dexter.mjs"
+    },
+    {
+      "pillar": 8,
+      "requirement": "Fontes, validade e conteúdo externo",
+      "status": "TESTADO",
+      "evidence": "Conhecimento relevante, proveniência, frescor e URLs válidas.",
+      "limit": "Frescor de registro não é uma consulta live a cada resposta.",
+      "source": "tests/rebirth-dexter.mjs"
+    },
+    {
+      "pillar": 8,
+      "requirement": "Contexto e isolamento",
+      "status": "TESTADO",
+      "evidence": "Escopo do servidor + conversa; sem histórico quando preferência desliga.",
+      "limit": "Histórico visual só da página atual, não entre dispositivos.",
+      "source": "tests/rebirth-dexter.mjs"
+    },
+    {
+      "pillar": 8,
+      "requirement": "Cancelamento, retry e fila",
+      "status": "TESTADO",
+      "evidence": "Respostas atrasadas descartadas; waiter cancelado; circuit separado.",
+      "limit": "Provider remoto real não exercitado.",
+      "source": "tests/rebirth-dexter.mjs"
+    },
+    {
+      "pillar": 8,
+      "requirement": "Transporte e validação generativa",
+      "status": "TESTADO",
+      "evidence": "HTTPS, redirect bloqueado, corpo limitado, timeout e evidência obrigatória.",
+      "limit": "Fixtures locais com chave falsa.",
+      "source": "src/dexter/provider-http.mjs; tests/rebirth-dexter.mjs"
+    },
+    {
+      "pillar": 8,
+      "requirement": "Modelo generativo de produção",
+      "status": "BLOQUEADO",
+      "evidence": "Modo real explicitado; fallback de catálogo/conhecimento disponível.",
+      "limit": "Sem provider/credencial real configurado nesta entrega.",
+      "source": "docs/remastered/DEXTER.md"
+    },
+    {
+      "pillar": 9,
+      "requirement": "Tabs e conteúdo manual",
+      "status": "TESTADO",
+      "evidence": "Contratos locais para Minecraft, Blox Fruits e CS2; Aprimorar preserva locks.",
+      "limit": "Aceite de todas as páginas ainda pendente.",
+      "source": "tests/delivery-0992-regression.mjs"
+    },
+    {
+      "pillar": 9,
+      "requirement": "Layout de dossiê e ecossistemas",
+      "status": "IMPLEMENTADO",
+      "evidence": "Hero/capa/fatos/tabs e seções existentes mantidas.",
+      "limit": "Não há screenshots desta versão.",
+      "source": "public/css/remastered-13.css; public/game.html"
+    },
+    {
+      "pillar": 10,
+      "requirement": "Gravações de preferências",
+      "status": "TESTADO",
+      "evidence": "Fila serial evita inversão; estado salvo aplicado imediatamente.",
+      "limit": "Persistência em conta real não testada.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 10,
+      "requirement": "Foco entre seções e controles musicais",
+      "status": "TESTADO",
+      "evidence": "Troca de seção mantém foco; música delega ao mesmo player.",
+      "limit": "Revisão com leitor de tela pendente.",
+      "source": "tests/rebirth-ui.mjs; public/js/settings.js"
+    },
+    {
+      "pillar": 10,
+      "requirement": "Idiomas e textos novos",
+      "status": "IMPLEMENTADO",
+      "evidence": "Catálogo PT/EN/ES atualizado e cache invalidado.",
+      "limit": "Cobertura de todos os textos de todas as ferramentas não certificada.",
+      "source": "public/locales/phrases-0992-i3.json"
+    },
+    {
+      "pillar": 10,
+      "requirement": "Papéis e acesso direto",
+      "status": "TESTADO",
+      "evidence": "Matriz HTTP local e links por capabilities; DEV não recebe admin privilegiado.",
+      "limit": "Contas reais não foram modificadas.",
+      "source": "tests/delivery-0992-regression.mjs"
+    },
+    {
+      "pillar": 11,
+      "requirement": "Camadas visuais ativas",
+      "status": "TESTADO",
+      "evidence": "Remaster 0.93 e synth paralelo não carregados pelo shell.",
+      "limit": "CSS legado funcional ainda existe para compatibilidade.",
+      "source": "tests/rebirth-ui.mjs"
+    },
+    {
+      "pillar": 11,
+      "requirement": "HTTP local e áudio Range",
+      "status": "TESTADO",
+      "evidence": "Cinco amostras por rota, startup isolado, Range206 e acesso admin negado.",
+      "limit": "Não é benchmark de browser ou produção.",
+      "source": "docs/remastered/PERFORMANCE.json"
+    },
+    {
+      "pillar": 11,
+      "requirement": "LCP/CLS/FPS e dispositivos",
+      "status": "BLOQUEADO",
+      "evidence": "Nenhuma medição inventada.",
+      "limit": "Navegador indisponível para servidor local.",
+      "source": "docs/remastered/VISUAL_REVIEW.md"
+    },
+    {
+      "pillar": 12,
+      "requirement": "Dados reais e estados vazios",
+      "status": "TESTADO",
+      "evidence": "Sem contagem falsa; loading finaliza; erro/retry e favoritos por sessão.",
+      "limit": "Personalização completa precisa de conta de teste real.",
+      "source": "tests/rebirth-ui.mjs; public/js/app.js"
+    },
+    {
+      "pillar": 13,
+      "requirement": "Syntax e gates atuais",
+      "status": "TESTADO",
+      "evidence": "389 arquivos JS/MJS; 8 comandos finais concluídos com exit0.",
+      "limit": "Relatório não afirma aprovação de todas as suítes históricas.",
+      "source": "docs/remastered/TEST_RESULTS.json"
+    },
+    {
+      "pillar": 13,
+      "requirement": "Regressões antigas",
+      "status": "TESTADO",
+      "evidence": "19 suítes falham também na base main; três expectativas atualizadas e passaram.",
+      "limit": "Falhas históricas continuam abertas.",
+      "source": "docs/remastered/TEST_RESULTS.json"
+    },
+    {
+      "pillar": 13,
+      "requirement": "Auditoria de Render/Neon",
+      "status": "TESTADO",
+      "evidence": "Leitura de metadados; schema47 e snapshot completo observados.",
+      "limit": "Sem teste destrutivo, deploy ou novas chaves.",
+      "source": "docs/remastered/INFRASTRUCTURE.md"
+    },
+    {
+      "pillar": 13,
+      "requirement": "Homologação final",
+      "status": "BLOQUEADO",
+      "evidence": "Roteiro e evidências locais entregues.",
+      "limit": "Aceite visual, audição, fluxos reais e LLM externo não concluídos.",
+      "source": "docs/remastered/VISUAL_REVIEW.md"
+    }
+  ],
+  "bugs": [
+    {
+      "id": "RB-01",
+      "priority": "P1",
+      "issue": "Busca móvel duplicada",
+      "status": "CORRIGIDO",
+      "change": "Módulo legado não injeta controles quando Rebirth está ativo.",
+      "evidence": "Teste integrado shell + mobile + Rebirth."
+    },
+    {
+      "id": "RB-02",
+      "priority": "P2",
+      "issue": "Altura móvel 72/64px divergente",
+      "status": "CORRIGIDO",
+      "change": "Variável, min-height, offsets e grid reconciliados.",
+      "evidence": "Revisão CSS + teste de contrato; renderização pendente."
+    },
+    {
+      "id": "RB-03",
+      "priority": "P2",
+      "issue": "Cabo preenchido como bloco",
+      "status": "CORRIGIDO",
+      "change": "Cor aplicada às bordas; background reservado ao plug.",
+      "evidence": "Revisão de geometria CSS; inspeção visual pendente."
+    },
+    {
+      "id": "RB-04",
+      "priority": "P2",
+      "issue": "Drawer sem nome acessível",
+      "status": "CORRIGIDO",
+      "change": "aria-label e foco inicial/restauração mantidos.",
+      "evidence": "Teste JSDOM."
+    },
+    {
+      "id": "RB-05",
+      "priority": "P2",
+      "issue": "Foco perdido ao trocar configurações",
+      "status": "CORRIGIDO",
+      "change": "Novo botão selecionado recupera o foco após render.",
+      "evidence": "Teste JSDOM."
+    },
+    {
+      "id": "RB-06",
+      "priority": "P1",
+      "issue": "Resposta Dexter antiga altera nova conversa",
+      "status": "CORRIGIDO",
+      "change": "Cancelamento invalida requisição e ignora conclusão obsoleta.",
+      "evidence": "20 testes focados Dexter."
+    },
+    {
+      "id": "RB-07",
+      "priority": "P1",
+      "issue": "Contexto indevido entre conversas",
+      "status": "CORRIGIDO",
+      "change": "Contexto usa escopo do servidor e ID de conversa; respeita histórico.",
+      "evidence": "Teste de isolamento por conta e conversa."
+    },
+    {
+      "id": "RB-08",
+      "priority": "P1",
+      "issue": "Áudio antigo reassume seleção nova",
+      "status": "CORRIGIDO",
+      "change": "Epochs, descarte do adapter anterior e retry limitado.",
+      "evidence": "14 testes musicais."
+    },
+    {
+      "id": "RB-09",
+      "priority": "P2",
+      "issue": "Mute/pausa perdidos em troca de faixa",
+      "status": "CORRIGIDO",
+      "change": "Intenção persistente, mute explícito separado e um controller.",
+      "evidence": "Testes de reload/contexto/visibilidade."
+    },
+    {
+      "id": "RB-10",
+      "priority": "P2",
+      "issue": "Preferência salva fora de ordem",
+      "status": "CORRIGIDO",
+      "change": "Fila serial de POSTs e aplicação após resposta.",
+      "evidence": "Teste com duas respostas controladas."
+    },
+    {
+      "id": "RB-11",
+      "priority": "P2",
+      "issue": "Home apresenta loading/números enganosos",
+      "status": "CORRIGIDO",
+      "change": "Vazio/erro explícito, contagens ausentes como traço e dados reais.",
+      "evidence": "Teste de resposta vazia e erro de stats."
+    },
+    {
+      "id": "RB-12",
+      "priority": "P2",
+      "issue": "Assets antigos em cache",
+      "status": "CORRIGIDO",
+      "change": "Referências de assets alterados usam rebirth1.",
+      "evidence": "Revisão dos HTMLs e contratos."
+    },
+    {
+      "id": "RB-13",
+      "priority": "P2",
+      "issue": "19 suítes históricas falham na base",
+      "status": "PENDENTE",
+      "change": "Fixtures/assertions de versões anteriores ainda exigem manutenção.",
+      "evidence": "Falha reproduzida no commit base, detalhes em TEST_REPORT.md."
+    },
+    {
+      "id": "RB-14",
+      "priority": "P1",
+      "issue": "Homologação visual indisponível",
+      "status": "BLOQUEADO",
+      "change": "Código e testes DOM não substituem aceite de browser.",
+      "evidence": "Servidor local não alcançado; roteiro entregue."
+    },
+    {
+      "id": "RB-15",
+      "priority": "P2",
+      "issue": "LLM externo e audição sem validação real",
+      "status": "BLOQUEADO",
+      "change": "Fallback honesto e mídia real incluídos.",
+      "evidence": "Provider testado com fixtures; áudio medido sem audição."
+    }
+  ]
+}

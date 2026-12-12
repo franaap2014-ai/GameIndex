@@ -1,3 +1,9 @@
+# GameIndex Rebirth — entrega de desenvolvimento
+
+Leia **[README_REBIRTH.md](README_REBIRTH.md)** e **[docs/remastered/UPGRADE.md](docs/remastered/UPGRADE.md)** para esta atualização. Código consolidado em 12/12/2026, schema47 preservado, sem deploy. As instruções Rebirth prevalecem sobre os registros históricos abaixo.
+
+---
+
 # Atualização vigente: 0.992 I2
 
 Pacote cumulativo sobre **0.992 I1**: inclui todos os arquivos do UPDATE ONLY I1, com as versões atualizadas, e as correções de tráfego e persistência. Versão pública **0.992**, release interna **0.992 I2**, schema **47**. Leia `UPDATE_ONLY_README_0.992_I2.md` e `BUG_FIX_REPORT_0.992_I2.md`; estas instruções prevalecem sobre todos os READMEs históricos abaixo. O hotfix I1 HF1 já está incorporado; não é necessário aplicá-lo separadamente.

@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-11",
+  "environment": "Node 24.24.0, SQLite temporário, JSDOM, FFmpeg",
+  "syntaxFiles": 389,
+  "focused": {
+    "ui": 9,
+    "dexter": 20,
+    "music": 14
+  },
+  "initialSweep": [
+    {
+      "suite": "test:0986",
+      "exitCode": 0,
+      "seconds": 1.77,
+      "log": "test-0986.log"
+    },
+    {
+      "suite": "test:hf2",
+      "exitCode": 1,
+      "seconds": 0.67,
+      "log": "test-hf2.log"
+    },
+    {
+      "suite": "test:0987",
+      "exitCode": 1,
+      "seconds": 0.77,
+      "log": "test-0987.log"
+    },
+    {
+      "suite": "test:09875",
+      "exitCode": 1,
+      "seconds": 0.77,
+      "log": "test-09875.log"
+    },
+    {
+      "suite": "test:hf1",
+      "exitCode": 1,
+      "seconds": 3.47,
+      "log": "test-hf1.log"
+    },
+    {
+      "suite": "test:hf1.1",
+      "exitCode": 1,
+      "seconds": 3.43,
+      "log": "test-hf1.1.log"
+    },
+    {
+      "suite": "test:099",
+      "exitCode": 1,
+      "seconds": 0.67,
+      "log": "test-099.log"
+    },
+    {
+      "suite": "test:099i1",
+      "exitCode": 1,
+      "seconds": 0.77,
+      "log": "test-099i1.log"
+    },
+    {
+      "suite": "test:099i2",
+      "exitCode": 1,
+      "seconds": 0.82,
+      "log": "test-099i2.log"
+    },
+    {
+      "suite": "test:099i3",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-099i3.log"
+    },
+    {
+      "suite": "test:099i4",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-099i4.log"
+    },
+    {
+      "suite": "test:099i5",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-099i5.log"
+    },
+    {
+      "suite": "test:099i6",
+      "exitCode": 1,
+      "seconds": 0.22,
+      "log": "test-099i6.log"
+    },
+    {
+      "suite": "test:099i6hf2",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-099i6hf2.log"
+    },
+    {
+      "suite": "test:0991",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-0991.log"
+    },
+    {
+      "suite": "test:0991hf1",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-0991hf1.log"
+    },
+    {
+      "suite": "test:0991i1",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-0991i1.log"
+    },
+    {
+      "suite": "test:0991i1hf1",
+      "exitCode": 1,
+      "seconds": 0.22,
+      "log": "test-0991i1hf1.log"
+    },
+    {
+      "suite": "test:0991i1hf2",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-0991i1hf2.log"
+    },
+    {
+      "suite": "test:09915",
+      "exitCode": 0,
+      "seconds": 0.21,
+      "log": "test-09915.log"
+    },
+    {
+      "suite": "test:09915hf1",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-09915hf1.log"
+    },
+    {
+      "suite": "test:audit",
+      "exitCode": 0,
+      "seconds": 5.08,
+      "log": "test-audit.log"
+    },
+    {
+      "suite": "test:hf3",
+      "exitCode": 1,
+      "seconds": 5.53,
+      "log": "test-hf3.log"
+    },
+    {
+      "suite": "test:i2",
+      "exitCode": 0,
+      "seconds": 5.89,
+      "log": "test-i2.log"
+    },
+    {
+      "suite": "test:0992",
+      "exitCode": 1,
+      "seconds": 6.3,
+      "log": "test-0992.log"
+    },
+    {
+      "suite": "test:i1",
+      "exitCode": 0,
+      "seconds": 6.7,
+      "log": "test-i1.log"
+    },
+    {
+      "suite": "test:bandwidth",
+      "exitCode": 0,
+      "seconds": 6.69,
+      "log": "test-bandwidth.log"
+    },
+    {
+      "suite": "test:0992i3",
+      "exitCode": 0,
+      "seconds": 5.73,
+      "log": "test-0992i3.log"
+    },
+    {
+      "suite": "test:remaster093",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "test-remaster093.log"
+    },
+    {
+      "suite": "smoke",
+      "exitCode": 0,
+      "seconds": 5.93,
+      "log": "smoke.log"
+    }
+  ],
+  "baselineFailures": [
+    {
+      "suite": "test:hf2",
+      "exitCode": 1,
+      "seconds": 1.02,
+      "log": "baseline-test-hf2.log"
+    },
+    {
+      "suite": "test:0987",
+      "exitCode": 1,
+      "seconds": 0.72,
+      "log": "baseline-test-0987.log"
+    },
+    {
+      "suite": "test:09875",
+      "exitCode": 1,
+      "seconds": 0.67,
+      "log": "baseline-test-09875.log"
+    },
+    {
+      "suite": "test:hf1",
+      "exitCode": 1,
+      "seconds": 3.22,
+      "log": "baseline-test-hf1.log"
+    },
+    {
+      "suite": "test:hf1.1",
+      "exitCode": 1,
+      "seconds": 3.98,
+      "log": "baseline-test-hf1.1.log"
+    },
+    {
+      "suite": "test:099",
+      "exitCode": 1,
+      "seconds": 0.82,
+      "log": "baseline-test-099.log"
+    },
+    {
+      "suite": "test:099i1",
+      "exitCode": 1,
+      "seconds": 0.92,
+      "log": "baseline-test-099i1.log"
+    },
+    {
+      "suite": "test:099i2",
+      "exitCode": 1,
+      "seconds": 0.82,
+      "log": "baseline-test-099i2.log"
+    },
+    {
+      "suite": "test:099i3",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-099i3.log"
+    },
+    {
+      "suite": "test:099i4",
+      "exitCode": 1,
+      "seconds": 0.22,
+      "log": "baseline-test-099i4.log"
+    },
+    {
+      "suite": "test:099i5",
+      "exitCode": 1,
+      "seconds": 0.22,
+      "log": "baseline-test-099i5.log"
+    },
+    {
+      "suite": "test:099i6",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-099i6.log"
+    },
+    {
+      "suite": "test:099i6hf2",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-099i6hf2.log"
+    },
+    {
+      "suite": "test:0991",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-0991.log"
+    },
+    {
+      "suite": "test:0991hf1",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-0991hf1.log"
+    },
+    {
+      "suite": "test:0991i1",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-0991i1.log"
+    },
+    {
+      "suite": "test:0991i1hf1",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-0991i1hf1.log"
+    },
+    {
+      "suite": "test:0991i1hf2",
+      "exitCode": 1,
+      "seconds": 0.21,
+      "log": "baseline-test-0991i1hf2.log"
+    },
+    {
+      "suite": "test:hf3",
+      "exitCode": 1,
+      "seconds": 5.64,
+      "log": "baseline-test-hf3.log"
+    }
+  ],
+  "finalGates": [
+    {
+      "suite": "check",
+      "exitCode": 0,
+      "seconds": 21.26,
+      "log": "final-check.log"
+    },
+    {
+      "suite": "test:rebirth",
+      "exitCode": 0,
+      "seconds": 3.66,
+      "log": "final-test-rebirth.log"
+    },
+    {
+      "suite": "test:remaster093",
+      "exitCode": 0,
+      "seconds": 0.18,
+      "log": "final-test-remaster093.log"
+    },
+    {
+      "suite": "test:0992i3",
+      "exitCode": 0,
+      "seconds": 5.72,
+      "log": "final-test-0992i3.log"
+    },
+    {
+      "suite": "test:0992",
+      "exitCode": 0,
+      "seconds": 5.97,
+      "log": "final-test-0992.log"
+    },
+    {
+      "suite": "test:09915hf1",
+      "exitCode": 0,
+      "seconds": 0.18,
+      "log": "final-test-09915hf1.log"
+    },
+    {
+      "suite": "test:i2",
+      "exitCode": 0,
+      "seconds": 4.92,
+      "log": "final-test-i2.log"
+    },
+    {
+      "suite": "smoke",
+      "exitCode": 0,
+      "seconds": 5.64,
+      "log": "final-smoke.log"
+    }
+  ],
+  "postReviewGates": [
+    {
+      "suite": "node tests/rebirth-ui.mjs",
+      "exitCode": 0,
+      "seconds": null,
+      "log": "rebirth-ui-approved-fixes.log",
+      "date": "2026-12-12",
+      "passed": 9
+    }
+  ],
+  "renderedBrowser": false,
+  "liveGenerativeProvider": false,
+  "audioAudition": false
+}
