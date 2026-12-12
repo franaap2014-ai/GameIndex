@@ -272,11 +272,13 @@ async function start(){
     $("gameLoading").classList.add("hidden");
     $("gameView").classList.remove("hidden");
     setHero();
-    playGameEntryCutscene().catch(()=>{});
+    // Ordinary navigation is immediate; game cinematics remain available explicitly.
+    if(new URLSearchParams(location.search).get('cinematic')==='1')playGameEntryCutscene().catch(()=>{});
     await window.GameIndexFoundation099?.mount?.({game,slug:game.slug});
     buildTabs();
     $("followGame")?.addEventListener("click",toggleFollow);
     $("favoriteGame")?.addEventListener("click",toggleFavorite);
+    $("replayGameEntry")?.addEventListener("click",()=>playGameEntryCutscene().catch(()=>{}));
     loadFavoriteState().catch(()=>{});
     let parentSlug=null;try{const parentData=await GV.api(`/api/games/${encodeURIComponent(game.slug)}/parent`);parentSlug=parentData.parent?.slug||null;}catch{}
     window.dispatchEvent(new CustomEvent("gameindex:context",{detail:{gameSlug:game.slug,parentSlug}}));

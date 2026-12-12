@@ -1,42 +1,39 @@
-name: GameIndex Remastered — 13 Pillars
+name: GameIndex Rebirth validation
 on:
   push:
-    branches: [feature/gameindex-remastered-13-pillars, main]
+    branches: [feature/gameindex-remastered-13-pillars]
   pull_request:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install audio validation tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm run check
-      - run: npm run test:remastered
+      - run: npm run test:rebirth
       - run: npm run test:remaster093
       - run: npm run test:0992i3
-      - name: Build the Remastered update-only archive
-        run: |
-          zip -q GameIndex_Remastered_UPDATE_ONLY.zip \
-            public/index.html \
-            public/games.html \
-            public/ai.html \
-            public/css/remastered-13.css \
-            public/js/remastered-13.js \
-            public/js/remastered-soundtrack.js \
-            public/js/remaster-093.js \
-            public/js/shell-0986.js \
-            public/assets/brand/remastered-gateway.svg \
-            src/dexter/public-consult.mjs \
-            REMASTERED_13_SCOPE.md
+      - run: npm run test:0992
+      - run: npm run test:09915hf1
+      - run: npm run test:i2
+      - run: npm run smoke
+      - name: Package and verify full and incremental source trees
+        run: python3 scripts/package-remastered.py --output dist
       - uses: actions/upload-artifact@v4
         with:
-          name: GameIndex-Remastered-13P-Update-Only
-          path: GameIndex_Remastered_UPDATE_ONLY.zip
+          name: GameIndex-Rebirth
+          path: dist/*
           if-no-files-found: error
           retention-days: 14
-

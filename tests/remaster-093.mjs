@@ -36,7 +36,7 @@ try{
    ok('model generates parsed JSON using private backend auth',()=>{assert.equal(answer.data.directAnswer,'Resposta de teste');assert.equal(answer.model,'test-model');assert.equal(calls.length,2);assert.equal(calls[1].options.headers.Authorization,'Bearer test-only-example');});
  }finally{globalThis.fetch=nativeFetch;delete process.env.DEXTER_API_KEY;}
  ok('theme-aware GI mark contains no role text',()=>{const logo=read('public/assets/brand/index-emblem.svg');assert.match(logo,/viewBox="0 0 64 64"/);assert.match(logo,/currentColor/);assert.doesNotMatch(logo,/>\s*(?:BASE|PRO|DEV|TESTER|CREATOR)\s*</);});
- ok('global shell loads remaster layer',()=>{const shell=read('public/js/shell-0986.js');assert.match(shell,/remaster-093\.css/);assert.match(shell,/remaster-093\.js/);});
+ ok('global shell loads remaster layer',()=>{const shell=read('public/js/shell-0986.js');assert.match(shell,/remastered-13\.css/);assert.match(shell,/remastered-13\.js/);assert.doesNotMatch(shell,/\/js\/remaster-093\.js/);});
  ok('command palette filters links based on capabilities',()=>{const src=read('public/js/remaster-093.js');assert.match(src,/closest\('\[hidden\]'\)/);assert.match(src,/!caps\.has\(cap\)/);});
  ok('reduced-motion bypasses navigation cutscenes',()=>{const src=read('public/js/remaster-093.js');assert.match(src,/prefers-reduced-motion/);assert.match(src,/reduced\(\)\|\|transitioning/);});
  ok('existing auth and shell remain intact',()=>{const shell=read('public/js/shell-0986.js');assert.match(shell,/api\/auth\/me/);assert.match(shell,/api\/beta0986\/access/);});
