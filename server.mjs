@@ -72,7 +72,7 @@ import { degradedAIResponse, PRODUCT_CODENAME, PRODUCT_LABEL, publicHealthSnapsh
 import { firstAdminSetupState, setupFirstAdmin } from "./src/auth/first-admin-setup.mjs";
 import { adminRecoveryStatus } from "./src/auth/admin-recovery.mjs";
 import { startConstructionWorker } from "./src/construction/construction-runner.mjs";
-import { requireCapability } from "./src/access/capability-service.mjs";
+import { accessSnapshot, requireCapability } from "./src/access/capability-service.mjs";
 import { startPrePublicWorker } from "./src/prepublic/pre-public-service.mjs";
 import { startCore98Workers } from "./src/core98/worker-runtime.mjs";
 import { startGenerationRecoveryWorker } from "./src/pages/generation-runner.mjs";
