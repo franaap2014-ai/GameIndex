@@ -1,0 +1,5 @@
+.auth-remember[hidden]{display:none}
+.stack-form .auth-remember label{display:flex;align-items:center;gap:.55rem}
+.stack-form .auth-remember input{width:1.15rem;height:1.15rem;flex:none;accent-color:var(--accent,#94b6ff)}
+.stack-form .auth-remember input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.auth-remember p{margin:.2rem 0 0 1.7rem;color:var(--muted);font-size:.75rem}

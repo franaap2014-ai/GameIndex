@@ -1,0 +1,35 @@
+/* All selectors are scoped to the protected GameIndex admin page. */
+.gi099i5-admin [hidden]{display:none!important}
+.gi099i5-admin .gi-admin-header{padding:16px 0 18px}
+.gi099i5-admin .gi-admin-header h1{margin:4px 0 6px;font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.12}
+.gi099i5-admin .gi-admin-header p:last-child{margin:0;color:var(--rb-muted,var(--muted))}
+.gi099i5-admin .gi-admin-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,360px);gap:14px;align-items:end;margin-bottom:14px}
+.gi099i5-admin .gi-admin-toolbar .admin-welcome{margin:0;overflow-wrap:anywhere}
+.gi099i5-admin .gi-admin-toolbar .gi099i5-admin-search{margin:0;min-width:0}
+.gi099i5-admin .gi-admin-toolbar label{display:block;margin-bottom:4px;font-size:.8rem;font-weight:650}
+.gi099i5-admin .gi-admin-toolbar input{width:100%}
+.gi099i5-admin .gi-admin-nav{padding:8px;margin:0 0 16px;border:1px solid var(--rb-line,var(--line));border-radius:12px;background:var(--rb-surface,var(--panel))}
+.gi099i5-admin .gi-admin-primary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gi099i5-admin .gi-admin-nav button,.gi099i5-admin .gi-admin-nav summary{min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--rb-text,var(--text));font:inherit;font-size:.9rem;font-weight:650;line-height:1.25;cursor:pointer}
+.gi099i5-admin .gi-admin-nav button{width:100%;white-space:normal;overflow-wrap:anywhere}
+.gi099i5-admin .gi-admin-nav button:hover,.gi099i5-admin .gi-admin-nav summary:hover{background:var(--rb-accent-soft,var(--panel2))}
+.gi099i5-admin .gi-admin-nav button.active{border-color:var(--rb-accent,var(--accent));background:var(--rb-accent-soft,var(--panel2))}
+.gi099i5-admin .gi-admin-nav :is(button,summary):focus-visible{outline:2px solid var(--rb-accent,var(--accent));outline-offset:2px}
+.gi099i5-admin .gi-admin-more{margin-top:8px;padding-top:5px;border-top:1px solid var(--rb-line,var(--line))}
+.gi099i5-admin .gi-admin-more summary{padding-block:12px}
+.gi099i5-admin #adminMoreCurrent{color:var(--rb-muted,var(--muted))}
+.gi099i5-admin .gi-admin-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gi099i5-admin .gi-admin-group{display:grid;align-content:start;gap:4px;border:1px solid var(--rb-line,var(--line));border-radius:8px;padding:8px}
+.gi099i5-admin .gi-admin-group h2{margin:0;padding:4px 8px;font-size:.8rem;color:var(--rb-muted,var(--muted))}
+.gi099i5-admin .gi-admin-group button{text-align:left}
+.gi099i5-admin .gi-admin-overview{margin-top:12px}
+.gi099i5-admin #adminStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gi099i5-admin #adminOverviewCards{margin-top:10px}
+@media(max-width:620px){
+  .gi099i5-admin .gi-admin-toolbar{grid-template-columns:minmax(0,1fr);gap:8px}
+  .gi099i5-admin .gi-admin-primary,.gi099i5-admin #adminStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){.gi099i5-admin .gi-admin-more-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* This page has its own navigation; the shared shell remains unchanged. */
+body[data-page="admin"] .gi099i5-admin #giContextCompass{display:none!important}
