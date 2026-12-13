@@ -1,0 +1,9 @@
+.dexter-correction[hidden],.dexter-correction [hidden]{display:none!important}
+.dexter-correction{padding:1rem;margin:1rem 0;border:1px solid var(--rb-line,var(--line,#4a505a));border-radius:.75rem}
+.dexter-correction summary{cursor:pointer;font-weight:700;padding:.35rem 0}
+.dexter-correction p,.dexter-correction a,.dexter-correction h3{overflow-wrap:anywhere}
+.dexter-correction textarea{width:100%;resize:vertical}
+.dexter-correction-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.65rem}
+.dexter-correction-item{padding:.85rem 0;border-top:1px solid var(--rb-line,var(--line,#4a505a))}
+.dexter-correction-item :is(h3,p){margin:.35rem 0}
+.dexter-correct-button{margin-top:.75rem}

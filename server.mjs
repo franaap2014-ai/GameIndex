@@ -10,6 +10,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { initializeDatabase } from "./src/database/seed.mjs";
 import { avatarsDir, latestBackup, schemaVersion, storageOrigin, startDurablePersistence } from "./src/database/connection.mjs";
+import { initializeCommunityCorrections } from "./src/dexter/community-corrections.mjs";
+import { registerDexterCommunityRoutes } from "./src/api/dexter-community-routes.mjs";
 import { publicDexterConsult } from "./src/dexter/public-consult.mjs";
 import { availableTemplates, templateTabs } from "./src/games/templates.mjs";
 import { gameCount, getGameById, getGameBySlug, listGames, listChildGameEntities, parentGameFor, relatedByFranchise, upsertGame } from "./src/database/repositories/game-repository.mjs";
@@ -78,6 +80,7 @@ import { startCore98Workers } from "./src/core98/worker-runtime.mjs";
 import { startGenerationRecoveryWorker } from "./src/pages/generation-runner.mjs";
 
 const startupDatabase=initializeDatabase();
+initializeCommunityCorrections();
 preserveExistingAvatars();
 preserveExistingGameMedia();
 const startupPersistence=await startDurablePersistence({release:INTERNAL_RELEASE_CODE});
@@ -181,6 +184,7 @@ async function brainHandler(req,res){
 }
 app.post("/api/ai/consult",brainLimiter,brainHandler);
 app.post("/api/brain/consult",brainLimiter,brainHandler);
+registerDexterCommunityRoutes(app);
 
 app.post("/api/games",requireAdmin,(req,res)=>{try{const game=upsertGame({...req.body,status:req.body?.status||"DRAFT"});res.status(201).json({sucesso:true,jogo:game,pagina:`/game.html?slug=${encodeURIComponent(game.slug)}`});}catch(error){cleanPublicError(res,400,error.message||"Falha ao adicionar jogo.");}});
 

@@ -1,3 +1,4 @@
+import {approvedCorrection,isTimeSensitive} from './community-corrections.mjs';
 import {productAnswer,catalogAnswer} from './product-context.mjs';
 import {getGameBySlug,getGameById,listGames,parentGameFor} from '../database/repositories/game-repository.mjs';
 import {retrieveMemory,getKnowledgeById} from '../database/repositories/knowledge-repository.mjs';
@@ -68,6 +69,7 @@ export function dexterCatalogDiscovery(question,language='pt-BR'){
  return {ok:true,answer:{directAnswer:entries.length?lead:empty,details:entries.map(g=>`${g.nome} — ${(g.genres||[]).join(', ')} · ${(g.platforms||[]).join(', ')}`),sources:entries.map(g=>({title:g.nome,url:'/game.html?slug='+encodeURIComponent(g.slug)})),actions:entries.map(g=>({label:g.nome,href:'/game.html?slug='+encodeURIComponent(g.slug)})),game:null,notice:notice+caveat,constraints,confidence:entries.length?(unverified.length ? .65 : .85):0,canRetry:false,suggestions:entries.map(g=>g.nome),researched:false},memory:{count:0},diagnostics:{intent:'CATALOG_DISCOVERY',modelUsed:false}};
 }
 
+const communityLabel={'pt-BR':'Correção da comunidade · revisada','en-US':'Community correction · reviewed','es-ES':'Corrección de la comunidad · revisada'};
 const modeLabels={
  'pt-BR':{CATALOG:'Catálogo · sem modelo generativo',PRODUCT_HELP:'Ajuda do GameIndex · sem modelo generativo',KNOWLEDGE:'Conhecimento com fontes · sem modelo generativo',GENERATIVE:'Modelo generativo · baseado nas fontes',UNAVAILABLE:'Informação verificada insuficiente'},
  'en-US':{CATALOG:'Catalog · no generative model',PRODUCT_HELP:'GameIndex help · no generative model',KNOWLEDGE:'Sourced knowledge · no generative model',GENERATIVE:'Generative model · source grounded',UNAVAILABLE:'Insufficient verified information'},
@@ -78,8 +80,8 @@ export async function publicDexterConsult(options={}){
  cancelled(options.signal);
  const result=await consult(options);cancelled(options.signal);
  const intent=result.diagnostics?.intent,used=result.diagnostics?.modelUsed===true;
- const mode=used?'GENERATIVE':intent==='PRODUCT_HELP'?'PRODUCT_HELP':intent==='CATALOG'||intent==='CATALOG_DISCOVERY'?'CATALOG':result.memory?.count?'KNOWLEDGE':'UNAVAILABLE';
- result.answer.mode=mode;result.answer.modeLabel=(modeLabels[options.language]||modeLabels['pt-BR'])[mode];
+ const mode=intent==='COMMUNITY_CORRECTION'?'COMMUNITY':used?'GENERATIVE':intent==='PRODUCT_HELP'?'PRODUCT_HELP':intent==='CATALOG'||intent==='CATALOG_DISCOVERY'?'CATALOG':result.memory?.count?'KNOWLEDGE':'UNAVAILABLE';
+ result.answer.mode=mode;result.answer.modeLabel=mode==='COMMUNITY'?(communityLabel[options.language]||communityLabel['pt-BR']):(modeLabels[options.language]||modeLabels['pt-BR'])[mode];
  result.answer.researched=Boolean(result.answer.researched);
  result.history={enabled:options.saveHistory!==false};
  const cfg=dexterModelConfig();result.dexter={provider:cfg.provider,model:cfg.model,used,invoked:false,providerReachable:null,...result.dexter};
@@ -96,8 +98,15 @@ async function consult({question,selectedGame='AUTOMATIC',currentGame='',languag
  const stored=conversation&&saveHistory?getAI3Context({userId,conversationId:conversation}):null,previous=stored&&Date.now()-Date.parse(stored.updatedAt)<86400000?stored:null;
  const {game,ambiguous}=resolveDexterGame(q,currentGame||selectedGame,previous?.gameId),intent=resolveIntent(q,'overview').intent;
  const continuing=game&&previous?.gameId===game.id&&followup(q),query=continuing&&subjects(q,game).length===0?`${previous.context.question||''} ${q}`:q;
+ const fresh=isTimeSensitive(q);
+ const correction=!forceResearch&&!fresh&&explicitGame?.id===game?.id?approvedCorrection(q,lang,game):null;
+ if(correction){
+  if(conversation&&saveHistory)saveAI3Context({userId,conversationId:conversation,language:lang,gameId:game.id,intent,context:{question:q}});
+  return {ok:true,answer:{directAnswer:correction.answer,game:publicGame(game),
+   sources:[{title:new URL(correction.sourceUrl).hostname,url:correction.sourceUrl}],actions:[],details:[],canRetry:false,researched:false},
+   memory:{count:0},diagnostics:{intent:'COMMUNITY_CORRECTION'}};
+ }
  const catalog=!forceResearch?catalogAnswer(game,q,lang):null;if(catalog){if(conversation&&saveHistory)saveAI3Context({userId,conversationId:conversation,language:lang,gameId:game.id,intent,context:{question:q}});return {ok:true,answer:{...catalog,game:publicGame(game),researched:false},memory:{count:0},diagnostics:{intent:'CATALOG'}};}
- const fresh=/\b(hoje|atual|atualmente|ultimo|ultima|novo|nova|patch|codigo|codes|latest|today|current|ahora)\b/.test(norm(q));
  let memory=usefulMemory(game,query,intent,{fresh}),researched=false,researchFailed=false;
  if(game&&allowResearch&&(forceResearch||!memory.length)){
   researched=true;try{const research=await researchGameVault({game,query,intent,language:lang,signal});if(signal?.aborted)throw new Error('CANCELLED');if(research.validation?.accepted?.length){persistResearchKnowledge({understanding:{question:query,game,entity:null,intent,subject:query,tabId:'overview',sectionId:'summary'},research});memory=usefulMemory(game,query,intent,{fresh});}else researchFailed=true;}catch(e){if(signal?.aborted)throw e;researchFailed=true;}
