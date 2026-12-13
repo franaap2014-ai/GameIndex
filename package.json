@@ -47,7 +47,7 @@
     "test:0992i3": "node tests/quality-0992-i3.mjs",
     "test:remaster093": "node tests/remaster-093.mjs",
     "test:remastered": "node tests/remastered-13.mjs",
-    "test:rebirth": "node tests/rebirth-ui.mjs && node tests/rebirth-dexter.mjs && node tests/rebirth-music.mjs && node tests/dexter-community-http.mjs"
+    "test:rebirth": "node tests/rebirth-ui.mjs && node tests/rebirth-dexter.mjs && node tests/rebirth-music.mjs && node tests/dexter-community-http.mjs && node tests/animation-path-runtime.mjs"
   },
   "dependencies": {
     "compression": "^1.8.1",

@@ -5,7 +5,7 @@ if(window.GameIndexRemastered13)return;
 const root=document.documentElement,$=id=>document.getElementById(id);
 const paths={home:'M3 10 12 3l9 7v10H3Z M9 20v-7h6v7',games:'M4 3h6v18H4Z M14 3h6v18h-6Z',ai:'M12 3v4m0 10v4M3 12h4m10 0h4 M12 7l5 5-5 5-5-5Z',creator:'m12 3 9 6v6l-9 6-9-6V9Z M3 9l9 6 9-6 M12 15v6',social:'M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 21v-3a7 7 0 0 1 14 0v3',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6'};
 const icon=k=>`<svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]||paths.games}"/></svg>`;
-const destinations=[['/','Lobby','home'],['/games.html','Biblioteca','games'],['/ai.html','Dexter','ai'],['/creator.html','Creator','creator'],['/social.html','Comunidade','social'],['/settings.html','Configurações','settings']];
+const destinations=[['/','Lobby','home'],['/games.html','Biblioteca','games'],['/ai.html','Dexter','ai'],['/creator.html','Creator','creator'],['/social.html','Comunidade','social'],['/animation-path.html','Animation PATH','ai'],['/settings.html','Configurações','settings']];
 const current=href=>href==='/'?['/','/index.html'].includes(location.pathname):location.pathname===href;
 const reduced=()=>root.dataset.reducedMotion==='1'||['off','reduced'].includes(root.dataset.animations)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 let initialized=false,introTimer;
@@ -42,11 +42,18 @@ function intro({force=false}={}){
  if(reduced()||document.querySelector('.gi-cinematic-overlay,.gi-theme-power-transition,.rb-intro'))return false;
  try{if(!force&&sessionStorage.getItem('gi_rebirth_seen')==='1')return false;sessionStorage.setItem('gi_rebirth_seen','1');}catch{}
  const el=document.createElement('section');el.className='rb-intro';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Apresentação GameIndex');
- el.innerHTML='<div class="rb-intro-center"><div class="rb-intro-orbit" aria-hidden="true"><b>GI</b></div><h2>GAME INDEX</h2><p>UM NOVO UNIVERSO COMEÇA AQUI.</p></div><button type="button">Entrar no universo ↗</button>';
+ el.innerHTML='<div class="rb-intro-center"><div class="rb-intro-orbit" aria-hidden="true"><svg viewBox="0 0 240 200"><path pathLength="1" d="M32 146C4 56 215 14 218 91C224 171 54 188 42 113C31 53 152 36 184 67" fill="none" stroke="currentColor"/></svg><b>GI</b></div><h2>GAME INDEX</h2><p>UM NOVO UNIVERSO COMEÇA AQUI.</p></div><div class="rb-intro-preview" aria-hidden="true"></div><button type="button">Entrar no universo ↗</button>';
  const previous=document.activeElement,inerted=[...document.body.children].filter(x=>!x.inert&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE');for(const n of inerted)n.inert=true;document.body.append(el);el.querySelector('button').focus();
- const finish=()=>{clearTimeout(introTimer);document.removeEventListener('keydown',keys);el.remove();for(const n of inerted)n.inert=false;previous?.focus?.();};
+ const controller=new AbortController();
+ const finish=()=>{if(!el.isConnected)return;controller.abort();clearTimeout(introTimer);document.removeEventListener('keydown',keys);el.remove();for(const n of inerted)n.inert=false;previous?.focus?.();};
  const keys=e=>{if(e.key==='Escape'){e.preventDefault();finish();}else if(e.key==='Tab'){e.preventDefault();el.querySelector('button').focus();}};
- el.querySelector('button').addEventListener('click',finish,{once:true});document.addEventListener('keydown',keys);introTimer=setTimeout(finish,2100);return true;
+ el.querySelector('button').addEventListener('click',finish,{once:true});document.addEventListener('keydown',keys);introTimer=setTimeout(finish,3200);
+ const api=window.GameIndexCinematics;
+ if(api?.preview){try{
+  const preview=api.preview({identity:'INTRO',eventType:'IDENTITY',fallbackTitle:'GAME INDEX'},{host:el.querySelector('.rb-intro-preview'),motion:'system',signal:controller.signal});
+  Promise.resolve(preview).then(()=>{if(el.isConnected)finish();},()=>{});
+ }catch{}}
+ return true;
 }
 function boot(){
  if(initialized||!$('siteHeader'))return;initialized=true;root.dataset.remaster='13';root.dataset.remasterIdentity='rebirth';

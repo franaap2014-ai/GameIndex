@@ -8,7 +8,7 @@
   const COMPONENTS=new Set(["GI_LOGO","GI_G_MARK","TITLE","SUBTITLE","CLASSIFICATION","SYSTEM_LABEL","DIAGNOSTIC_LABEL","RAIL","NODE","BRACKET","FRAME","CIRCUIT_LINE","GRID","CABLE","SOCKET","TECH_CORNER","SEPARATOR","SCAN","GLOW","FLICKER","ENERGY_PULSE","BLACKOUT","BOOT","IRIS","LIGHT_SWEEP","DIGITAL_REVEAL","GLITCH","PARTICLES"]);
   const NUMERIC=["x","y","rotation","scale","scaleX","scaleY","opacity","blur","glow","brightness","width","height","borderOpacity","lineProgress","scanPosition","energy","maskProgress","clipProgress","thickness"];
   const resolveColor=value=>COLORS[String(value||"").toUpperCase()]||(/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(String(value||""))?String(value):"#f4f4f2");
-  const reduced=()=>matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||document.documentElement.dataset.reducedMotion==="1";
+  const reduced=()=>matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||document.documentElement.dataset.reducedMotion==="1"||["off","reduced"].includes(document.documentElement.dataset.animations);
 
   function elementFor(track){
     const el=document.createElement("div");
@@ -42,9 +42,12 @@
     if(!Number.isFinite(b))return a;
     return a+(b-a)*Math.max(0,Math.min(1,t));
   }
-  function frameState(track,time){
+  function compileTrack(track){
     const base={x:0,y:0,rotation:0,scale:1,scaleX:1,scaleY:1,opacity:1,blur:0,glow:0,brightness:1,width:100,height:100,borderOpacity:1,lineProgress:0,scanPosition:0,energy:0,maskProgress:0,clipProgress:0,thickness:2,...(track.properties||{})};
     const frames=[...(track.keyframes||[])].sort((a,b)=>a.time-b.time);
+    return {base,frames};
+  }
+  function frameState({base,frames},time){
     if(!frames.length)return base;
     let left=frames[0],right=frames.at(-1);
     for(let i=0;i<frames.length;i++){
@@ -60,19 +63,22 @@
     }
     return state;
   }
-  function applyState(el,state){
-    el.style.opacity=String(state.opacity);
-    el.style.transform=`translate(calc(-50% + ${state.x}%), calc(-50% + ${state.y}%)) rotate(${state.rotation}deg) scale(${state.scale*state.scaleX},${state.scale*state.scaleY})`;
-    el.style.filter=`blur(${state.blur}px) brightness(${state.brightness}) drop-shadow(0 0 ${Math.max(0,state.glow*24)}px var(--gi-anim-color))`;
-    el.style.setProperty("--gi-anim-width",`${state.width}%`);
-    el.style.setProperty("--gi-anim-height",`${state.height}%`);
-    el.style.setProperty("--gi-anim-border-opacity",String(state.borderOpacity));
-    el.style.setProperty("--gi-anim-line-progress",String(state.lineProgress));
-    el.style.setProperty("--gi-anim-scan-position",String(state.scanPosition));
-    el.style.setProperty("--gi-anim-energy",String(state.energy));
-    el.style.setProperty("--gi-anim-mask-progress",String(state.maskProgress));
-    el.style.setProperty("--gi-anim-clip-progress",String(state.clipProgress));
-    el.style.setProperty("--gi-anim-thickness",`${state.thickness}px`);
+  function applyState(entry,state){
+    // Keep editor-authored geometry and effects, but don't rewrite unchanged properties.
+    const {el,painted}=entry;
+    const set=(key,value)=>{if(painted[key]!==value){painted[key]=value;el.style.setProperty(key,value);}};
+    set("opacity",String(state.opacity));
+    set("transform",`translate(calc(-50% + ${state.x}%), calc(-50% + ${state.y}%)) rotate(${state.rotation}deg) scale(${state.scale*state.scaleX},${state.scale*state.scaleY})`);
+    set("filter",state.blur===0&&state.brightness===1&&state.glow===0?"none":`blur(${state.blur}px) brightness(${state.brightness}) drop-shadow(0 0 ${Math.max(0,state.glow*24)}px var(--gi-anim-color))`);
+    set("--gi-anim-width",`${state.width}%`);
+    set("--gi-anim-height",`${state.height}%`);
+    set("--gi-anim-border-opacity",String(state.borderOpacity));
+    set("--gi-anim-line-progress",String(state.lineProgress));
+    set("--gi-anim-scan-position",String(state.scanPosition));
+    set("--gi-anim-energy",String(state.energy));
+    set("--gi-anim-mask-progress",String(state.maskProgress));
+    set("--gi-anim-clip-progress",String(state.clipProgress));
+    set("--gi-anim-thickness",`${state.thickness}px`);
   }
   function create(host,definition={}){
     if(!host)throw new Error("ANIMATION_PREVIEW_HOST_REQUIRED");
@@ -84,18 +90,19 @@
     const entries=[];
     for(const track of definition.tracks||[]){
       if(!COMPONENTS.has(track.component))continue;
-      const el=elementFor(track);host.appendChild(el);entries.push({track,el});
+      const el=elementFor(track);host.appendChild(el);entries.push({compiled:compileTrack(track),el,painted:Object.create(null)});
     }
     let current=0,playing=false,loop=false,raf=0,startStamp=0,startTime=0;
     const listeners=new Set();
     const emit=()=>listeners.forEach(fn=>{try{fn({time:current,duration,playing,loop});}catch{}});
     function seek(time){
       current=Math.max(0,Math.min(duration,Number(time)||0));
-      for(const entry of entries)applyState(entry.el,frameState(entry.track,current));
+      for(const entry of entries)applyState(entry,frameState(entry.compiled,current));
       emit();return current;
     }
     function tick(ts){
       if(!playing)return;
+      if(reduced()){playing=false;raf=0;seek(duration);return;}
       if(!startStamp)startStamp=ts;
       current=startTime+(ts-startStamp);
       if(current>=duration){
@@ -106,7 +113,7 @@
     }
     function play(from=current){
       cancelAnimationFrame(raf);current=Math.max(0,Math.min(duration,Number(from)||0));if(current>=duration)current=0;
-      if(reduced()){seek(duration);playing=false;return;}
+      if(reduced()){playing=false;seek(duration);return;}
       playing=true;startTime=current;startStamp=0;raf=requestAnimationFrame(tick);emit();
     }
     function pause(){playing=false;cancelAnimationFrame(raf);raf=0;emit();}

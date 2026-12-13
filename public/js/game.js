@@ -86,7 +86,8 @@ async function toggleFavorite(){
   }finally{button.disabled=false;}
 }
 async function playGameEntryCutscene(){
-  if(!game||!window.GameIndexAnimationRuntime)return;
+  if(!game||(!window.GameIndexAnimationRuntime&&!window.GameIndexCinematics?.playVisual))return;
+  if(document.documentElement.dataset.animations==='off')return;
   const recentKey=`gi_game_entry_${game.id}`,last=Number(sessionStorage.getItem(recentKey)||0);
   if(Date.now()-last<8000)return;
   sessionStorage.setItem(recentKey,String(Date.now()));
@@ -94,9 +95,15 @@ async function playGameEntryCutscene(){
   try{
     const d=await GV.api(`/api/games/${encodeURIComponent(game.slug)}/entry-cutscene`,{timeout:3500}),runtime=d.runtime;
     if(!runtime)return;
+    if(d.mode==='FALLBACK'&&window.GameIndexCinematics?.playVisual){
+      const cinematic=window.GameIndexCinematics;
+      if(cinematic.debugState().running||document.querySelector('.gi-cinematic-overlay:not([data-inline="1"]),.rb-intro'))return;
+      await cinematic.playVisual({identity:'GAME',fallbackTitle:game.nome,label:'Ficha do jogo'});return;
+    }
+    if(!window.GameIndexAnimationRuntime)return;
     overlay=document.createElement("div");overlay.className="gi9915-game-transition";overlay.setAttribute("aria-hidden","true");
     const stage=document.createElement("div");stage.className="gi9915-game-transition-stage";overlay.appendChild(stage);document.body.appendChild(overlay);
-    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.reducedMotion==="1"||document.documentElement.dataset.animations==="off";
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.reducedMotion==="1"||['off','reduced'].includes(document.documentElement.dataset.animations);
     const finish=()=>{if(!overlay)return;overlay.classList.add("done");setTimeout(()=>{controller?.destroy?.();overlay?.remove();overlay=null;},190);};
     safety=setTimeout(finish,Math.min(2900,Math.max(500,Number(runtime.durationMs||650)+350)));
     if(reduced){stage.innerHTML=`<div class="gi9915-game-transition-fallback"><strong>${esc(game.nome)}</strong></div>`;setTimeout(finish,260);return;}

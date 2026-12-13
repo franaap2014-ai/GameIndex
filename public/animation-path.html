@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Animation PATH: explore as cinemáticas do GameIndex, quadro a quadro.">
+<title>Animation PATH | GameIndex</title>
+<script src="/js/theme-bootstrap.js?v=rebirth1"></script>
+<link rel="stylesheet" href="/css/style.css?v=rebirth1">
+<link rel="stylesheet" href="/css/gameindex-0986.css?v=0991">
+<link rel="stylesheet" href="/css/gameindex-0991-hf1.css?v=0991hf1">
+<link rel="stylesheet" href="/css/animation-path.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/index-emblem.svg?v=0992i3">
+<script src="/js/localization-0992-i3.js?v=rebirth1" defer></script>
+<script src="/js/shell-0986.js?v=animation-path1" defer></script>
+<script src="/js/cinematic-0991-hf1.js?v=animation-path1" defer></script>
+<script src="/js/animation-path.js?v=1" defer></script>
+</head>
+<body data-page="animation-path">
+<div id="siteShell"></div>
+<main id="mainContent" class="page-wrap path-lab">
+ <header class="path-heading">
+  <a href="/" class="path-back">← GameIndex</a>
+  <div class="path-kicker"><span></span> LABORATÓRIO DE MOVIMENTO <b>◆ 01</b></div>
+  <h1 translate="no">Animation <em>PATH<span>.</span></em></h1>
+  <p>Explore as cinemáticas, controle o tempo e veja como cada cena ganha forma.</p>
+ </header>
+ <div class="path-layout">
+  <section class="path-chapters" aria-labelledby="pathChapters">
+   <div class="path-index-header"><h2 id="pathChapters">Mapa de cenas</h2><span id="pathCount">08</span></div>
+   <div id="pathScenes" class="path-scenes" aria-label="Escolher cena"></div>
+  </section>
+  <section class="path-console" aria-labelledby="pathCurrent">
+   <div class="path-console-bar">
+    <div><span class="path-eyebrow" id="pathNumber">CENA 01 / 08</span><h2 id="pathCurrent">Boas-vindas</h2></div>
+    <button type="button" id="pathImmersive" class="path-button path-immersive">Ver cinemática <span aria-hidden="true">↗</span></button>
+   </div>
+   <div id="pathStage" class="path-stage">
+    <div class="path-stage-label"><span>VISUALIZAÇÃO DA TRAJETÓRIA</span><span id="pathStageMode">EM PAUSA</span></div>
+    <svg id="pathGrid" viewBox="0 0 800 340" role="presentation" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+     <defs><pattern id="pathPattern" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" opacity=".09"/></pattern></defs>
+     <rect width="800" height="340" fill="url(#pathPattern)"/>
+     <path d="M400 0V340M0 170H800" stroke="currentColor" opacity=".15" stroke-dasharray="3 8"/>
+     <path id="pathTrace" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" pathLength="1" stroke-dasharray="1"/>
+     <circle id="pathNode" cx="0" cy="0" r="15" fill="none" stroke="currentColor" opacity=".7"/>
+     <circle id="pathDot" cx="0" cy="0" r="5" fill="currentColor"/>
+    </svg>
+    <div id="pathEmblem" class="path-emblem" aria-hidden="true">
+     <svg viewBox="0 0 160 160" fill="none"><path d="M80 5l66 38v74l-66 38-66-38V43Z" stroke="currentColor" stroke-width="1.4"/><path d="M80 19l54 31v60l-54 31-54-31V50Z" stroke="currentColor" stroke-dasharray="2 6" opacity=".7"/><path d="M80 33l42 24v46l-42 24-42-24V57Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" opacity=".72"/></svg>
+     <strong id="pathMark">GI</strong>
+    </div>
+    <div class="path-stage-caption"><strong id="pathSceneName">BEM-VINDO</strong><span id="pathSceneTag">SIGNAL / 01</span></div>
+    <div id="pathPerformance" class="path-performance" aria-hidden="true"></div>
+   </div>
+   <div class="path-transport">
+    <div class="path-controls">
+     <button id="pathPlay" type="button" class="path-button path-play">Reproduzir</button>
+     <button id="pathReset" type="button" class="path-button" aria-label="Voltar ao início">↶ Início</button>
+     <span class="path-speed"><label for="pathSpeed">Velocidade</label> <select id="pathSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></span>
+     <output id="pathTime" for="pathSeek">0:00.0</output>
+    </div>
+    <label class="path-range">Linha do tempo <input id="pathSeek" type="range" min="0" max="1000" value="480" aria-describedby="pathPhases"></label>
+    <div id="pathPhases" class="path-phases"><span>01 · Sinal</span><span>02 · Forma</span><span>03 · Assinatura</span></div>
+    <div class="path-footer-controls"><label><input type="checkbox" id="pathReduced"> Reduzir movimento</label><p id="pathStatus" role="status"></p></div>
+   </div>
+  </section>
+ </div>
+ <section class="path-reading" aria-labelledby="pathStudy">
+  <p class="path-kicker">NOTAS DE MOVIMENTO</p><h2 id="pathStudy">Por trás da cena.</h2>
+  <p id="pathDescription"></p><p class="path-note">A visualização da trajetória é uma demonstração. A cinemática usa a apresentação do GameIndex sem mudar seu tema, cargo ou histórico.</p>
+ </section>
+</main>
+</body></html>
