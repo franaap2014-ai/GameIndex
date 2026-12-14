@@ -13,27 +13,34 @@
  const $=id=>document.getElementById(id),list=$('pathScenes'),stage=$('pathStage');
  if(!list||!stage)return;
  const os=window.matchMedia('(prefers-reduced-motion: reduce)'),lab=stage.closest('.path-lab'),seek=$('pathSeek'),play=$('pathPlay'),motion=$('pathReduced');
- const trace=$('pathTrace'),dot=$('pathDot'),node=$('pathNode'),emblem=$('pathEmblem'),caption=$('pathSceneName'),host=$('pathPerformance');
+ const trace=$('pathTrace'),marker=$('pathMarker'),emblem=$('pathEmblem'),host=$('pathPerformance'),time=$('pathTime'),speed=$('pathSpeed');
  const points=Array.from({length:161},()=>null);
  const lifecycle={scene:0,value:480,playing:false,raf:0,last:0,immersive:false,previewController:null,localReduced:false};
+ let displayedStamp='',displayedSample=-1;
  const forceReduced=()=>os.matches||document.documentElement.dataset.reducedMotion==='1'||['reduced','off'].includes(document.documentElement.dataset.animations);
  const reduced=()=>forceReduced()||lifecycle.localReduced;
  function updateMotion(){
-  motion.disabled=forceReduced();motion.checked=reduced();lab.dataset.reduced=String(reduced());draw(lifecycle.value);
+  const active=reduced();
+  if(lab.dataset.reduced!==String(active)){
+   pause();
+   if(active&&!lifecycle.previewReduced)lifecycle.previewController?.abort();
+  }
+  motion.disabled=forceReduced();motion.checked=active;lab.dataset.reduced=String(active);draw(lifecycle.value);
  }
  function format(time){return (time/1000).toFixed(1).replace('.',',')+' s';}
  function draw(value){
   const progress=Math.min(1,Math.max(0,value/1000));
   lifecycle.value=Math.round(progress*1000);
-  if(String(seek.value)!==String(lifecycle.value))seek.value=String(lifecycle.value);
+  if(Number(seek.value)!==lifecycle.value)seek.value=String(lifecycle.value);
   const duration=scenes[lifecycle.scene][6],stamp=format(progress*duration)+' / '+format(duration);
-  if($('pathTime').textContent!==stamp)$('pathTime').textContent=stamp;
-  const visual=reduced()?1:progress,point=points[Math.round(visual*160)];
-  if(point){const position='translate('+point.x.toFixed(1)+' '+point.y.toFixed(1)+')';dot.setAttribute('transform',position);node.setAttribute('transform',position);}
-  trace.style.opacity=String(.25+.35*visual);
-  emblem.style.opacity=String(.42+.58*visual);
-  emblem.style.transform=reduced()?'none':'scale('+(.87+.13*Math.min(1,visual*1.5)).toFixed(3)+')';
-  caption.style.opacity=String(.63+.37*visual);
+  if(displayedStamp!==stamp){displayedStamp=stamp;time.textContent=stamp;}
+  const quiet=reduced(),visual=quiet?1:progress,sample=Math.round(visual*160),point=points[sample];
+  if(point&&sample!==displayedSample){
+   displayedSample=sample;
+   marker.setAttribute('transform','translate('+point.x.toFixed(1)+' '+point.y.toFixed(1)+')');
+  }
+  emblem.style.opacity=(.42+.58*visual).toFixed(3);
+  emblem.style.transform=quiet?'none':'scale('+(.87+.13*Math.min(1,visual*1.5)).toFixed(3)+')';
  }
  function syncPlay(){
   play.textContent=lifecycle.playing?'Pausar':'Reproduzir';
@@ -47,7 +54,7 @@
  function tick(now){
   if(!lifecycle.playing)return;
   let next=Number(seek.value);
-  if(lifecycle.last)next=lifecycle.progress+Math.min(now-lifecycle.last,80)*Number($('pathSpeed').value)/scenes[lifecycle.scene][6]*1000;
+  if(lifecycle.last)next=lifecycle.progress+Math.min(now-lifecycle.last,80)*Number(speed.value)/scenes[lifecycle.scene][6]*1000;
   lifecycle.progress=next;lifecycle.last=now;draw(next);
   if(next>=1000){pause();$('pathStatus').textContent='Cena concluída.';return;}
   lifecycle.raf=requestAnimationFrame(tick);
@@ -60,7 +67,7 @@
   $('pathNumber').textContent='CENA '+String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
   $('pathCurrent').textContent=label;$('pathMark').textContent=mark;$('pathSceneName').textContent=title;
   $('pathSceneTag').textContent=tag+' / '+String(index+1).padStart(2,'0');$('pathDescription').textContent=description;
-  trace.setAttribute('d',path);
+  displayedSample=-1;trace.setAttribute('d',path);
   const length=trace.getTotalLength();
   for(let i=0;i<points.length;i++)points[i]=trace.getPointAtLength(length*i/(points.length-1));
   for(const button of list.children)button.setAttribute('aria-pressed',String(Number(button.dataset.pathIndex)===index));
@@ -92,8 +99,8 @@
  };
  seek.oninput=()=>{pause();draw(Number(seek.value));};
  $('pathReset').onclick=()=>{pause();draw(0);$('pathStatus').textContent='Linha do tempo no início.';};
- motion.onchange=()=>{lifecycle.localReduced=motion.checked;pause();updateMotion();$('pathStatus').textContent=reduced()?'Movimento reduzido ativo.':'Movimento completo ativo.';};
- os.addEventListener?.('change',()=>{pause();updateMotion();});
+ motion.onchange=()=>{lifecycle.localReduced=motion.checked;updateMotion();$('pathStatus').textContent=reduced()?'Movimento reduzido ativo.':'Movimento completo ativo.';};
+ os.addEventListener?.('change',updateMotion);
  new MutationObserver(updateMotion).observe(document.documentElement,{attributes:true,attributeFilter:['data-reduced-motion','data-animations']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
  window.addEventListener('pagehide',()=>{pause();lifecycle.previewController?.abort();});
@@ -104,13 +111,13 @@
   const api=window.GameIndexCinematics;
   if(!api?.preview){$('pathStatus').textContent='Prévia indisponível. Recarregue a página.';return;}
   pause();
-  lifecycle.immersive=true;syncPlay();
+  lifecycle.immersive=true;lifecycle.previewReduced=reduced();syncPlay();
   const controller=new AbortController();lifecycle.previewController=controller;immersive.textContent='Encerrar prévia';
   for(const control of [play,seek,$('pathReset'),...list.children])control.disabled=true;
   const [identity,,title]=scenes[lifecycle.scene];
   try{
    await api.preview({identity,eventType:identity==='WELCOME'?'WELCOME':'IDENTITY',fallbackTitle:title,
-    titleKey:'',username:identity==='WELCOME'?'viajante':undefined,themeTone:'light'}, {host,motion:reduced()?'reduced':'system',signal:controller.signal});
+    titleKey:'',username:identity==='WELCOME'?'viajante':undefined,themeTone:'light'}, {host,motion:lifecycle.previewReduced?'reduced':'system',signal:controller.signal});
    $('pathStatus').textContent=controller.signal.aborted?'Prévia encerrada.':'Cinemática concluída.';
   }catch{$('pathStatus').textContent='Não foi possível reproduzir a cinemática.';}
   finally{

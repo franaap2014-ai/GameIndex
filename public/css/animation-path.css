@@ -83,3 +83,25 @@ html[data-remaster="13"] body[data-page="animation-path"] main.path-lab{padding-
 @media(max-width:760px){html[data-remaster="13"] body[data-page="animation-path"] main.path-lab{padding-top:9px!important}}
 .path-stage-label span:last-child{text-align:right;flex:0 0 auto}
 @media(max-width:480px){.path-stage-label{font-size:.55rem;letter-spacing:.065em;inset-inline:.63rem}}
+
+/* A static isometric atlas adds depth without a canvas or a render loop. */
+.path-atlas{display:none;width:100%;max-width:320px;color:var(--path-accent);justify-self:end}
+.path-heading-copy{min-width:0}
+@media(min-width:870px){
+ .path-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,30%);align-items:center;gap:1rem}
+ .path-atlas{display:block}
+}
+html[data-theme*="light" i] .path-atlas{color:#9e5d20}
+.path-scene,.path-button{transition:border-color .16s ease,opacity .16s ease}
+.path-scene:hover{border-color:color-mix(in srgb,var(--scene) 68%,var(--path-edge))}
+.path-scene:active,.path-button:active{transform:none;opacity:.78}
+.path-stage>svg{pointer-events:none}
+#pathTrace{vector-effect:non-scaling-stroke}
+.path-controls output{font-variant-numeric:tabular-nums;min-inline-size:14ch;text-align:right}
+.path-range input{min-height:44px}
+@media(max-width:480px){
+ .path-stage{min-height:216px}
+ .path-emblem{top:43%;width:clamp(80px,25vw,116px)}
+ .path-stage-caption{bottom:9%}
+ .path-controls output{text-align:left}
+}

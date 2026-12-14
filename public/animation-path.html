@@ -8,21 +8,37 @@
 <link rel="stylesheet" href="/css/style.css?v=rebirth1">
 <link rel="stylesheet" href="/css/gameindex-0986.css?v=0991">
 <link rel="stylesheet" href="/css/gameindex-0991-hf1.css?v=0991hf1">
-<link rel="stylesheet" href="/css/animation-path.css?v=1">
+<link rel="stylesheet" href="/css/animation-path.css?v=2">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/index-emblem.svg?v=0992i3">
 <script src="/js/localization-0992-i3.js?v=rebirth1" defer></script>
 <script src="/js/shell-0986.js?v=animation-path1" defer></script>
 <script src="/js/cinematic-0991-hf1.js?v=animation-path1" defer></script>
-<script src="/js/animation-path.js?v=1" defer></script>
+<script src="/js/animation-path.js?v=2" defer></script>
 </head>
 <body data-page="animation-path">
 <div id="siteShell"></div>
 <main id="mainContent" class="page-wrap path-lab">
  <header class="path-heading">
+  <div class="path-heading-copy">
   <a href="/" class="path-back">← GameIndex</a>
   <div class="path-kicker"><span></span> LABORATÓRIO DE MOVIMENTO <b>◆ 01</b></div>
   <h1 translate="no">Animation <em>PATH<span>.</span></em></h1>
   <p>Explore as cinemáticas, controle o tempo e veja como cada cena ganha forma.</p>
+  </div>
+  <svg class="path-atlas" viewBox="0 0 360 166" aria-hidden="true" focusable="false">
+   <defs><linearGradient id="atlasPlate" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient></defs>
+   <ellipse cx="182" cy="143" rx="151" ry="17" fill="currentColor" opacity=".055"/>
+   <g fill="none" stroke="currentColor">
+    <path d="M20 112 175 63 338 112 183 159Z" opacity=".22"/>
+    <path d="M20 94 175 45 338 94 183 141Z" fill="url(#atlasPlate)" opacity=".35"/>
+    <path d="M20 75 175 26 338 75 183 122Z" fill="url(#atlasPlate)" opacity=".72"/>
+    <path d="M20 75v37m155-86v37m163 12v37m-155 10v37M58 63l163 47M98 51l164 47M136 39l165 47M60 87l154-48M102 99l154-47m-115 59 156-46" opacity=".22"/>
+    <path d="M68 82 122 65 161 80 221 62 255 75 285 66" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M221 62V27m-19 0h38M221 62v43" stroke-dasharray="3 4" opacity=".62"/>
+    <path d="M210 22l11-6 11 6v11l-11 6-11-6Z" fill="url(#atlasPlate)"/>
+   </g>
+   <g fill="currentColor"><circle cx="68" cy="82" r="3"/><circle cx="161" cy="80" r="3"/><circle cx="221" cy="62" r="4"/><circle cx="285" cy="66" r="3"/><circle cx="221" cy="27" r="3"/></g>
+  </svg>
  </header>
  <div class="path-layout">
   <section class="path-chapters" aria-labelledby="pathChapters">
@@ -36,13 +52,13 @@
    </div>
    <div id="pathStage" class="path-stage">
     <div class="path-stage-label"><span>VISUALIZAÇÃO DA TRAJETÓRIA</span><span id="pathStageMode">EM PAUSA</span></div>
-    <svg id="pathGrid" viewBox="0 0 800 340" role="presentation" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <svg id="pathGrid" viewBox="0 0 800 340" role="presentation" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
      <defs><pattern id="pathPattern" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" opacity=".09"/></pattern></defs>
      <rect width="800" height="340" fill="url(#pathPattern)"/>
      <path d="M400 0V340M0 170H800" stroke="currentColor" opacity=".15" stroke-dasharray="3 8"/>
      <path id="pathTrace" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" pathLength="1" stroke-dasharray="1"/>
-     <circle id="pathNode" cx="0" cy="0" r="15" fill="none" stroke="currentColor" opacity=".7"/>
-     <circle id="pathDot" cx="0" cy="0" r="5" fill="currentColor"/>
+     <g id="pathMarker"><circle id="pathNode" cx="0" cy="0" r="15" fill="none" stroke="currentColor" opacity=".7"/>
+     <circle id="pathDot" cx="0" cy="0" r="5" fill="currentColor"/></g>
     </svg>
     <div id="pathEmblem" class="path-emblem" aria-hidden="true">
      <svg viewBox="0 0 160 160" fill="none"><path d="M80 5l66 38v74l-66 38-66-38V43Z" stroke="currentColor" stroke-width="1.4"/><path d="M80 19l54 31v60l-54 31-54-31V50Z" stroke="currentColor" stroke-dasharray="2 6" opacity=".7"/><path d="M80 33l42 24v46l-42 24-42-24V57Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" opacity=".72"/></svg>
@@ -56,7 +72,7 @@
      <button id="pathPlay" type="button" class="path-button path-play">Reproduzir</button>
      <button id="pathReset" type="button" class="path-button" aria-label="Voltar ao início">↶ Início</button>
      <span class="path-speed"><label for="pathSpeed">Velocidade</label> <select id="pathSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></span>
-     <output id="pathTime" for="pathSeek">0:00.0</output>
+     <output id="pathTime" for="pathSeek" aria-live="off">0:00.0</output>
     </div>
     <label class="path-range">Linha do tempo <input id="pathSeek" type="range" min="0" max="1000" value="480" aria-describedby="pathPhases"></label>
     <div id="pathPhases" class="path-phases"><span>01 · Sinal</span><span>02 · Forma</span><span>03 · Assinatura</span></div>
