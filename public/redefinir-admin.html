@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Redefinir senha de admin | GameIndex</title>
+<link rel="stylesheet" href="/css/owner-reset.css">
+<script defer src="/js/owner-reset.js"></script>
+</head>
+<body>
+<main>
+<p class="label">GameIndex · Recuperação de acesso</p>
+<h1>Redefinir senha de admin</h1>
+<p>Digite uma nova senha. Seu perfil, cargo e verificação em duas etapas não mudam.</p>
+<form id="reset-form" hidden>
+<label for="new-password">Nova senha</label>
+<input id="new-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<p class="hint">Use pelo menos 12 caracteres.</p>
+<label for="confirm-password">Confirme a nova senha</label>
+<input id="confirm-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<button id="reset-submit" type="submit">Salvar nova senha</button>
+</form>
+<p id="reset-status" role="status" tabindex="-1"></p>
+<noscript>Ative o JavaScript para redefinir sua senha.</noscript>
+<a href="/login.html">Voltar ao login</a>
+</main>
+</body>
+</html>
