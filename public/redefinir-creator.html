@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Recuperar senha de CREATOR | GameIndex</title>
+<link rel="stylesheet" href="/css/owner-reset.css">
+<script defer src="/js/owner-reset.js?v=creator1"></script>
+</head>
+<body>
+<main>
+<p class="label">GameIndex · Recuperação de acesso</p>
+<h1>Recuperar senha de CREATOR</h1>
+<p>Digite seu código de uso único e escolha uma nova senha. Sua conta, seu cargo e a verificação em duas etapas serão mantidos.</p>
+<form id="reset-form">
+<label for="recovery-code">Código de recuperação</label>
+<input id="recovery-code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required>
+<label for="new-password">Nova senha</label>
+<input id="new-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<p class="hint">Use pelo menos 12 caracteres.</p>
+<label for="confirm-password">Confirme a nova senha</label>
+<input id="confirm-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<button id="reset-submit" type="submit">Salvar nova senha</button>
+</form>
+<p id="reset-status" role="status" tabindex="-1"></p>
+<noscript>Ative o JavaScript para redefinir sua senha.</noscript>
+<a href="/login.html">Voltar ao login</a>
+</main>
+</body>
+</html>

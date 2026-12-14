@@ -1,27 +1,13 @@
-# Recuperação pontual do admin principal
-Base: GameIndex main 877cc700903fc08859fb2ebde8ce5e08da369d1f.
+# Recuperação pontual de senha do CREATOR
+Base: GameIndex main 07f39fcdcfdf0ee0e9f8ca4d62ca4c77c2436b1d.
 
-Este pacote não altera o site publicado. A rota `/redefinir-admin` fica fechada se não houver autorização temporária válida em `GAMEINDEX_OWNER_RESET_GRANT`. Não é um botão público para todos os usuários. Não há disparo automático de e-mail, conta duplicada, alteração de cargo ou desativação da verificação em duas etapas.
+Em **Entrar → Recuperar senha de CREATOR**, informe o código recebido e escolha a nova senha. A antiga não é solicitada. Essa recuperação emergencial funciona uma única vez na conta do CREATOR titular: mesmo um código novo não reabre o fluxo após uso bem-sucedido. Não interfere em login normal, cargo, e-mail, dados da conta ou configuração 2FA. Ao trocar a senha, encerra as sessões anteriores e invalida desafios 2FA pendentes. A rota de redefinição para o admin foi aposentada, e a autorização anterior não é aceita.
 
-## Ativação posterior, apenas com autorização
+## Ativação depois da publicação, com autorização
+- O código não é emitido publicamente. Confirme o destinatário cadastrado para a conta que já é o CREATOR titular. O serviço verifica o ID do CREATOR titular, o cargo de CREATOR ativo e o e-mail cadastrado; nunca promova ou altere a conta para que passe nessa validação.
+- Gere a chave com `newCreatorRecoveryCode()` de `src/security/creator-reset-code.mjs`. Entregue o código apenas ao titular pelo e-mail confirmado, sem publicar o código em chat, logs ou Git. Não gere até a entrega estar pronta.
+- Configure somente o resumo criptográfico da chave em `GAMEINDEX_CREATOR_RESET_GRANT` no Render (JSON com `email`, `origin`, `digest` e `expiresAt` em Unix ms, até 30 minutos no futuro). Não ative a variável anterior. Não altere outras variáveis. A rota só pode alterar a senha após validação do código e do titular. Remova a autorização temporária depois. A chave é digitada no formulário, não aparece no endereço da página.
+- Não envie nem peça senha em mensagem. O titular digita sua nova senha apenas na página do GameIndex.
 
-1. Confira o commit atual do GameIndex e publique o patch sem autorização ativa. Verifique que a página retorna 404 por padrão.
-2. Confirme em canal seguro o endereço cadastrado para o admin principal. Somente o ID já registrado como admin principal e com esse endereço é elegível. Não faça mudança de cargo, endereço ou titularidade para ganhar elegibilidade.
-3. Gere um token novo de 32 bytes aleatórios codificados em base64url. No Render, coloque apenas a configuração temporária como JSON em `GAMEINDEX_OWNER_RESET_GRANT`: campos `email` (cadastro confirmado), `origin` (origem exata do GameIndex), `digest` (SHA-256 hexadecimal do token) e `expiresAt` (Unix em milissegundos, até 30 minutos no futuro). Nunca grave o token bruto em configuração, log, Git, anexo ou chat.
-4. Entregue o link diretamente ao e-mail confirmado, após aprovação do envio. O formato é `<origem>/redefinir-admin#t=<token>`. Use envio direto, sem rastreamento de cliques ou redirecionamento. O destinatário escolhe a nova senha no GameIndex, não precisa repassá-la. O fragmento é removido do endereço pela página e o token é enviado somente ao próprio GameIndex ao salvar.
-5. Depois de a senha ser trocada, verifique login pelo próprio titular e a sincronização do deploy. Remova a autorização temporária do Render. O uso revoga sessões e desafios 2FA pendentes do titular, mas preserva a proteção 2FA existente. Nada dessa operação conserta eventual falha separada na entrega de códigos de 2FA.
-
-E-mail sugerido (rascunho; não enviado):
-Assunto: Redefinição de senha do GameIndex
-“Use o link abaixo para escolher uma nova senha de admin no GameIndex. O link é de uso único e expira no horário informado. Se não pediu a redefinição, não abra o link.”
-Inclua apenas no envio aprovado o link completo e seu horário real de validade.
-
-## Testes sem produção
-
-Com Node 22.13+ e dependências instaladas:
-- `node tests/owner-password-reset-http.mjs`
-- `node tests/owner-password-reset-ui.mjs`
-- `npm run check`
-- `npm run test:rebirth`
-
-O teste HTTP usa dados fictícios em SQLite temporário e confirma expiração, aprovação de origem, bloqueio a outro administrador, uso único inclusive com submissões concorrentes e revogação de sessões e desafios sem remover a proteção 2FA. O teste de interface valida a remoção do fragmento, a confirmação da senha e o envio sem cookies. Não houve teste de e-mail real, publicação ou alterações na conta de produção.
+## Verificação isolada
+`node tests/owner-password-reset-http.mjs` e `node tests/owner-password-reset-ui.mjs`. As contas de teste são fictícias. O teste cobre CREATOR com papel legado USER, rejeição de ADMIN que não é o CREATOR, rejeição de conta suspensa, código inválido/expirado, troca simultânea, reuso inclusive com outra chave e manutenção de cargo e 2FA.
